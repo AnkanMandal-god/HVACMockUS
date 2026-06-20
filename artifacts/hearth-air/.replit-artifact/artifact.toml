@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Hearth & Air Co."
+version = "1.0.0"
+id = "artifacts/hearth-air"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25551
+
+[services.development]
+run = "pnpm --filter @workspace/hearth-air run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/hearth-air", "run", "build" ]
+publicDir = "artifacts/hearth-air/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25551"
+BASE_PATH = "/"

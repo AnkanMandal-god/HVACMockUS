@@ -1,0 +1,435 @@
+1. Top utility bar
+Section header: none — this is a thin strip, no label.
+Layout: Full-width bar, fixed at top, NOT sticky — scrolls away with the page. Height ~36px desktop, ~32px mobile. Background #1A2733 (deep ink, not pure black — keeps a cool undertone).
+Left side: phone icon (16px, white) + phone number in white, 13px, medium weight — (614) 555-0142, then a small dot separator ·, then 24/7 Emergency Service in white, 13px, regular weight.
+Right side: location pin icon + Ashford, OH & surrounding areas in #A7B2BB (muted, ~65% opacity equivalent) — deliberately dimmer than the phone number since it's context, not an action.
+Hover interaction on phone number: underline fades in over ~150ms, color stays white. No other element in this bar has hover states.
+Mobile: location text is removed entirely (not hidden via CSS display:none for SEO reasons — actually removed from mobile render or visually de-prioritized). Phone number centers itself alone.
+Technical details:
+•	tel: link on the phone number so mobile taps dial directly
+•	This bar should NOT use position: sticky — only the nav below it sticks
+•	Keep total height under 40px — this is overhead, not content
+What NOT to do:
+•	Don't make this bar sticky alongside the nav — two stacked sticky bars eat 70-100px of permanent mobile viewport
+•	Don't color the phone number orange — orange is reserved for buttons only, never plain text
+•	Don't add more than these two pieces of info — this bar is a glance, not a content area
+________________________________________
+2. Main navigation
+Section header: none.
+Layout: Sticky on scroll, height ~76px desktop / ~64px mobile. Background #FAFBFC. Bottom edge defined by a 1px hairline border in #E5E9EC — not a shadow, a hairline reads cleaner and more confident.
+Left: logo wordmark "Hearth & Air Co." in the rounded display font (Baloo 2 / Quicksand / similar), ~20px, weight 500, color #1A2733. Optional small mark to the left of the text — a simple rounded house or flame-and-drop shape, max ~28px tall, single color (ink or sky blue, not multicolor). If unsure, skip the mark for v1 — wordmark alone is cleaner and faster to ship.
+Center-left: nav links — Heating, Cooling, Air Quality, Commercial, Service Areas, About. 15px, weight 400, color #1A2733 at ~80% (roughly #42505C). Evenly spaced, ~32px gap between items.
+Far right: single filled button, Schedule Service. Background #FF7A3D, text white, weight 500, ~15px, rounded corners (~8px radius), padding roughly 10px 20px. This is the ONLY colored, filled element in the entire nav bar.
+Dropdown panels (on Heating, Cooling, Commercial):
+•	Trigger: hover on desktop (with a small chevron icon next to the label that rotates 180° on open), tap on mobile/touch
+•	Panel: white background, soft shadow rgba(26,39,51,0.08) blurred ~24px, no hard border, rounded corners ~12px, appears ~8px below the trigger
+•	Content: 2-column grid inside the panel, each item = small icon (sky blue #2E9FE0) + sub-service name (e.g. "Furnace Repair") in #1A2733 + one-line description in #5C6B77, 12px
+•	Animation on open: opacity 0→1 and translateY -4px→0, ~180ms ease-out. Closes slightly faster, ~120ms, no bounce
+•	Hover state on individual dropdown rows: background shifts to #DDF0FA (ice tint), rounded corners on the row itself
+Hover state on plain nav links (no dropdown, like "About"): background pill appears in #DDF0FA, text stays ink color — never shifts to orange.
+Mobile: collapses to a hamburger icon (right side, replaces the nav links + button). Tapping opens a full-height drawer sliding in from the right, ~250ms ease. Inside the drawer, top item is a full-width tappable button showing the phone number in #FF7A3D background — on mobile, calling beats navigating to a form for urgent jobs. Below that, nav links stack vertically; Heating/Cooling/Commercial expand as accordions (tap to reveal sub-services) rather than separate dropdown panels.
+Technical details:
+•	Sticky nav should add a subtle shadow only after scrolling past the hero (state change on scroll position, not always-on) — keeps the nav looking flat/integrated at the top of the page, then visually "lifts" once content is scrolling under it
+•	Dropdown panels should close on outside click and on Escape key
+•	Logo should link to / always
+What NOT to do:
+•	Don't put more than one filled/colored button in the nav — if "Schedule Service" and a phone-number button are both filled orange, neither one reads as primary
+•	Don't make nav links turn orange on hover — burns the action color on non-actions
+•	Don't use a hard 1-2px solid border under the nav — hairline only, feels more refined
+•	Don't auto-open dropdowns on page load or scroll — hover/tap only
+•	Don't hide the phone number on mobile — it should be the most prominent thing in the mobile drawer, not buried
+3. Hero section
+Section header: none — this isn't a labeled content section, it's the opening statement of the page.
+Layout: Full-width section, generous vertical padding (~100-120px top, ~80px bottom desktop — heroes need room to breathe, don't crowd it against the nav). Two-column grid, roughly 55/45 split, left column text-heavy, right column photo. On desktop, columns sit side by side with a gap of ~64-80px. Background #FAFBFC — same as nav, so the hero feels continuous with it rather than a separate block.
+Left column, top to bottom:
+Small pill badge above the headline: Family-owned · Serving Ashford since 2008. Background #DDF0FA (ice tint), text #185FA5-ish dark blue (a darker stop of the sky blue family, never plain black text on a colored pill), ~13px, weight 500, rounded full pill shape, small padding, maybe a tiny dot or house icon to the left of the text.
+Headline: large, ~48-56px desktop / ~32-36px mobile, rounded display font, weight 600-700 if the font supports it (rounded fonts often only go to 600-700, that's fine), color #1A2733, tight line-height (~1.1). Copy: "Comfort, the way home should feel." — keep it to one short line if possible, wraps to two max.
+Subheadline directly below, ~18px, regular weight, color #5C6B77 (muted ink), max-width constrained to ~480px so it doesn't stretch edge to edge and become hard to read. One sentence: residential and commercial heating, cooling, and air quality — fast, honest, local.
+CTA row, ~24-32px below subhead: two buttons side by side.
+•	Primary: filled #FF7A3D background, white text, "Schedule Service," same button style as nav CTA but larger (~14px vertical padding)
+•	Secondary: outline button, transparent background, 1.5px border in #1A2733 at reduced opacity, ink text, phone icon + "(614) 555-0142" — this is a real tel: link, not decorative
+Trust row beneath the CTAs, smaller and quieter: 5 filled star icons in #FF7A3D or #F5A623-equivalent amber, followed by 4.9 from 500+ reviews in #5C6B77, 14px. No badge graphics, no logos here — just clean type. This keeps it credible rather than "badge soup."
+Right column:
+The technician photo, angled-cut-corner frame (the four-corner-cut polygon shape from earlier, not a plain rectangle). Photo should be a real-feeling, well-lit shot of a technician actively working — hands on equipment, focused expression, not posed-smiling-at-camera generic stock energy.
+Behind the photo, offset slightly (peeking out from behind the two cut corners), a solid color block in #2E9FE0 at the same angled-cut shape, offset by ~12-16px down and right — this is what gives the "geometric, not the usual rectangle" depth Site visitors actually notice.
+Floating card overlapping the bottom-left edge of the photo: white background, soft shadow (no hard border), rounded corners ~12px, small padding. Content: a bold number + label, e.g. 18 (large, ~28px, weight 600, ink) + Years in business (12px, muted, stacked below) — OR alternate this card between visits/pages with things like "Same-day service available." Keep it to one stat, never a list, inside this card — it should be glanceable in under a second.
+Motion on page load:
+Headline, subhead, CTAs, and trust row fade up + translateY (~16px → 0) in a staggered sequence — headline first, then subhead ~80ms later, then CTAs ~80ms after that, then trust row last. Each individual animation ~400-500ms ease-out. Photo fades in separately, slightly delayed, no slide — photos look best with a simple fade, sliding a photo in usually looks cheap. Total entrance sequence should resolve under ~900ms — anything longer feels like the page is making you wait.
+Scroll interaction: subtle parallax on the photo only — moves slightly slower than scroll speed (~0.85x) as the user scrolls past the hero. Very subtle, not a gimmick — should be barely noticeable, just adds a touch of depth.
+Technical details:
+•	Photo should be served responsively (srcset) — hero images are usually the largest single asset on the page and directly affect load time, which directly affects bounce rate for someone in an "AC just died" panic-scan mindset
+•	The floating stat card needs z-index above both the photo and the color block behind it
+•	Stagger animation should respect prefers-reduced-motion — fall back to a simple instant render, no animation, for users with that OS setting on
+What NOT to do:
+•	Don't use a generic stock photo of a smiling person in a polo shirt pointing at a clipboard — it reads as fake immediately and undercuts the entire "trustworthy" goal
+•	Don't stack more than 2 CTAs in the hero — three competing buttons (seen in your Site 1 reference) dilutes which one matters
+•	Don't make the floating stat card a full mini-bio or stat list — one number, one label, done
+•	Don't autoplay any video here even if you eventually have one — hero videos slow load time and rarely outperform a well-shot photo for this use case
+•	Don't center-align this hero — centered hero text with a photo below it is the most generic, most templated HVAC layout pattern that exists; the asymmetric split is what makes it feel designed
+4. Trust strip
+Section header: none — this is a thin credibility band, not a content section with its own heading.
+Layout: Full-width band directly beneath the hero, no gap between them so it reads as a continuation of the hero's trust row rather than a new topic. Height ~64-72px, generous horizontal padding inside a centered max-width container. Background #DDF0FA (ice tint) — this is the one place outside cards/badges where the tint color gets a full-width moment, marking a clear visual transition from "hero" to "proof," without needing a hard divider line.
+Content: single horizontal row, 5 items evenly spaced (justify-content: space-between or evenly distributed with gap), each item = small icon + short label:
+Licensed & Insured · BBB Accredited · 24/7 Emergency · Financing Available · 500+ 5-Star Reviews
+Each icon ~20px, color #185FA5-equivalent (a darker stop of sky blue, since they're sitting on a light blue background — text-on-tint rule: never plain black/ink here, always a darker shade from the same color family as the background). Label text 13-14px, weight 500, same darker-blue tone, all one consistent weight — no item should look "more important" than another, they're peers.
+On narrower desktop / tablet widths, if 5 items can't fit on one line without crowding, drop to a 2-row wrap rather than shrinking font size — shrinking text to fit is a common mistake that makes a trust strip look like an afterthought.
+Motion: none on load — this section shouldn't animate in independently from the hero; let it sit there as a calm, static, factual band. Constant motion everywhere is what makes a page feel cheap; picking the 1-2 places motion actually adds meaning (hero entrance, hover feedback) and leaving everything else still is part of what makes those moments land.
+Hover interaction: none required. These are statements of fact, not links — don't make them look clickable if they're not. If any of these should link somewhere real (e.g. "BBB Accredited" linking out to your BBB profile, "500+ 5-Star Reviews" linking to a reviews page), only that specific item gets a subtle underline-on-hover, and the cursor changes to pointer only for that one.
+Technical details:
+•	Icons should be simple line icons, single color, not multicolor badge graphics — multicolor logos here (like generic "BBB badge" or "Google" logo images) tend to look like a cluttered sticker wall; flat icon + clean type reads more premium and loads faster
+•	If you do want to use a real Google review count, make sure the number is wired to update or at least is realistic/maintained — a stale "247 reviews" sitting there for three years undercuts the exact trust it's meant to build
+What NOT to do:
+•	Don't use actual badge/logo images (BBB seal graphics, Google "G" icon, etc.) stacked side by side — this is the cluttered, low-effort version of trust signaling that makes a site look like every other contractor template; clean icon + text says the same thing with more design intention
+•	Don't make this strip taller than it needs to be — it's a glance-and-confirm moment, not a section someone should spend time reading
+•	Don't repeat content from the hero's star-rating row here — if "4.9 from 500 reviews" already appeared in the hero, this strip's "500+ 5-Star Reviews" item is fine as reinforcement, but don't duplicate identical phrasing twice in a row, vary it slightly
+5. Services section — full bento grid
+Section header:
+Small label above the heading, in a quiet uppercase or sentence-case tag style, color #2E9FE0 or muted ink with a small icon — something like Our services. Main heading below it, large rounded display font, ~36-40px desktop, weight 600, ink color: "Everything your home — or business — needs to breathe easy." One-line subtext beneath in muted #5C6B77, ~16-18px: "From emergency repairs to full system installs, we cover heating, cooling, air quality, and everything in between."
+Layout: This needs to hold a genuinely wide range of services without becoming an undifferentiated wall, so structure it in two tiers rather than one flat grid.
+Tier 1 — primary category cards (the "big 4")
+A 4-column grid on desktop (2x2 on tablet, single column stacked on mobile), each card noticeably larger than the secondary tier below it. These are the umbrella categories, each one will eventually link to its own dedicated page with sub-services listed:
+•	Heating — furnace repair, furnace installation, heat pump service, boiler repair
+•	Cooling — AC repair, AC installation, ductless mini-splits, AC tune-ups
+•	Air quality — duct cleaning, humidifiers/dehumidifiers, air purifiers, UV light systems
+•	Commercial HVAC — rooftop unit service, commercial maintenance plans, retrofit & upgrades
+Each primary card: angled-cut-corner photo or icon-illustration in the top portion (consistent crop ratio across all 4 — visual rhythm matters more here than photo variety), category name as a bold heading (~20px), one-line description (~14px, muted), and below that a small inline list of 3-4 sub-services as plain text tags or a simple bulleted micro-list — not full sentences, just scannable nouns: "Furnace repair · Installation · Heat pumps · Maintenance." Card ends with a text link "Explore heating →" in #FF7A3D, not a button — buttons are for committing to an action (booking), text links are for browsing.
+Card background: white, 1px hairline border #E5E9EC, rounded corners ~16px (slightly more rounded than smaller UI elements — bigger cards can carry bigger radii without looking bubbly).
+Tier 2 — secondary/specialty service cards
+Below the big 4, a denser grid — 6 columns desktop collapsing to 3 then 2 then 1 on smaller breakpoints — smaller cards covering specific high-intent services that deserve their own visibility even though they're technically subcategories of the big 4 above. This is where the "extensive range" actually shows up without bloating the primary tier:
+Emergency repair · Maintenance plans · Smart thermostats · Indoor air quality testing · Ductwork & sealing · New construction HVAC · Heat pump installation · Water heaters · Zoning systems · Energy audits · Financing & estimates · Seasonal tune-ups
+Each secondary card: much simpler — single small icon (sky blue), service name, nothing else. No photo, no description, no link text visible by default. The entire card is the clickable target.
+Hover interaction (both tiers):
+•	Primary cards: photo/illustration zooms very slightly (scale ~1.02-1.03), the "Explore →" link's arrow nudges right ~3-4px, border shifts from hairline gray to a soft #85B7EB-equivalent light blue, all over ~250-300ms ease. Subtle lift via a soft shadow appearing (not a hard drop shadow — diffuse, low-opacity).
+•	Secondary cards: background tint shifts from white to #DDF0FA on hover, icon color shifts from sky blue to sunset orange — small but satisfying, signals "this is interactive" without needing a border or shadow at this smaller size.
+Motion on scroll-into-view:
+Primary tier fades up with a slight stagger (card 1, then 2, then 3, then 4, ~80ms apart) the first time the section enters viewport — use an intersection observer, not a scroll-position calculation, so it only fires once. Secondary tier fades in as one group (not individually staggered — 12 separate stagger delays starts to feel slow and fussy at that volume), slightly after the primary tier finishes.
+Technical details:
+•	Use loading="lazy" on all card images below the first viewport-visible row
+•	Primary card photos should share one consistent aspect ratio (e.g. 4:3) cropped to the angled-cut frame — inconsistent crops across 4 cards next to each other reads as sloppy fast
+•	Secondary tier icons should come from one single icon set/style (all outline, or all filled — never mixed) for visual consistency across 12 items
+•	Each primary card and each secondary card should be a real link (<a> wrapping the whole card), not just the text — bigger tap target, better for mobile and for accessibility
+What NOT to do:
+•	Don't make all 10+ services equal-sized cards in one flat grid — this is the single most common mistake in HVAC service sections (both your reference sites did variations of this) and it makes everything look equally unimportant
+•	Don't write a full paragraph of description on every secondary card — at 12 items, density is the goal, not depth; depth belongs on each service's dedicated page
+•	Don't use 12 different icon styles or stock photo sets scraped from different sources — buy/use one consistent icon pack
+•	Don't autoplay any hover video/GIF previews on cards — purely decorative motion at this scale (12+ cards) becomes visually exhausting, not premium
+•	Don't skip linking secondary cards to real pages even in a portfolio piece — "dead" cards that go nowhere undercut the realism of the whole site, even as a practice build
+6. Why choose us section
+Section header:
+Small label above heading: Why Hearth & Air Co. in sentence case, muted or sky blue, small. Main heading below, rounded display font, ~36-40px, weight 600: "Honest pricing. No upselling. No surprises." No subtext line needed here — the heading itself is specific enough to carry the section without a softer follow-up sentence diluting it.
+Layout: Two-column split, roughly 45/55, reversed from the hero (photo now on the LEFT, text on the RIGHT) — this matters more than it sounds like it should. If every two-column section in the page puts the photo on the same side, the page develops a visual "lean" and starts to feel monotonous by the third or fourth scroll. Alternating sides is a free way to add rhythm.
+Left column: A photo, angled-cut-corner frame again (consistency of that signature shape across the site matters), this time of either the owner/team or a finished installation — something different in subject from the hero photo so the two don't feel redundant. Behind it, the same offset color block trick as the hero, but this time use the orange #FF7A3D block instead of blue — alternating which brand color sits "behind" the photo across sections is a subtle way of using both colors evenly across the page instead of blue dominating everywhere.
+Right column, top to bottom:
+Heading + 4-5 differentiators, each one structured as: small icon (not a generic orange bullet dot — an actual relevant icon, e.g. a price-tag icon, a shield icon, a calendar icon, a wrench icon) + bold short title (~16px) + one supporting sentence beneath it (~14px, muted #5C6B77). Stack these vertically with generous spacing (~24-28px between each), not as a tight bulleted list — tight bullet lists are what make this section read as filler in both your reference sites.
+Suggested differentiators, written specifically rather than generically:
+•	Upfront flat-rate pricing — You'll know the exact cost before we start. No hourly surprises, no inflated "diagnostic fees" that mysteriously vanish if you book the repair.
+•	Background-checked technicians — Every tech who steps into your home or business is someone we'd trust in our own.
+•	Weekend appointments, no overtime fees — Saturdays and Sundays are scheduled at the same rate as a Tuesday.
+•	We fix it right the first time — If something we repaired fails within 90 days, we're back at no charge. No exceptions.
+Below the list, a single understated text link, not a button: See what our customers say → in #FF7A3D, linking down the page to testimonials — this is a soft internal nudge, not a conversion ask, so it shouldn't compete visually with the hero's real CTA buttons.
+Motion on scroll-into-view: Photo fades in with a very slight scale-up (starting at ~0.97 scale, settling to 1.0) — barely perceptible, adds a touch of "arriving" rather than just appearing. Differentiator items fade up individually, staggered ~100ms apart, triggered once via intersection observer.
+Hover interaction: None needed on the differentiator items themselves (they're not interactive). The "See what our customers say" link gets the standard underline-fade-in on hover, consistent with every other text link on the site.
+Technical details:
+•	Keep the photo's color-block offset consistent in direction/size with the hero's version — same offset distance, same corner treatment, just the color swapped — so the two photo treatments clearly belong to the same system rather than looking like two different design decisions
+•	This section pairs well sitting on a plain #FAFBFC background after the colored trust strip and before the services grid (or after it, depending on final page order) — use it as a breathing/calm moment between busier sections
+What NOT to do:
+•	Don't write generic differentiators like "Great customer service" or "Years of experience" — those say nothing a competitor couldn't also claim; specificity is what makes a claim believable
+•	Don't use the same orange bullet-dot styling Site 1 used for every single list in this section — bullet dots in a brand color, repeated everywhere, is exactly the kind of templated default we're trying to avoid
+•	Don't put the photo on the same side as the hero photo — breaks the alternating rhythm
+•	Don't turn this into a 6+ item list — 4 to 5 specific, well-written differentiators outperform a long generic list every time; if you have more to say, that's what a dedicated About page is for
+7. Service area section
+Section header:
+Small label above heading: Where we work or Service area, sentence case, sky blue or muted ink, small. Main heading: "Proudly serving Ashford and the surrounding area." Subtext beneath, muted #5C6B77: one line confirming breadth without being a wall of city names — e.g. "If you're nearby and need heating, cooling, or air quality service, we're already on our way."
+Layout: Two-column split, roughly 55/45, map on the left, city list on the right. This is one of the few sections where the photo/visual side should be wider than the text side — the map itself is the proof here, not supporting decoration, so it deserves the larger footprint.
+Left column — the map:
+Don't reach for an embedded literal Google Map iframe — those load slow, look inconsistent with the rest of the brand (Google's UI chrome doesn't match your palette), and both reference sites leaned on this in a way that visually clashed with everything else on their pages. Instead, build a simplified custom map graphic: a flat illustrated outline of the service region (county/metro shape), filled in #DDF0FA (ice tint) with a #2E9FE0 border outline, sitting on the page background. Mark Ashford itself with a slightly larger pin in #FF7A3D (this is the one spot color breaks its "buttons only" rule — a location pin is functionally a point of interest marker, close enough to an icon that it earns the accent color), and mark 4-6 surrounding towns with smaller ink-colored pins.
+Add a soft circular highlight (a translucent #2E9FE0 circle, low opacity, no hard edge) radiating out from the Ashford pin — visually communicates "this is our home base and primary radius" without needing literal driving-distance accuracy.
+Right column — city list:
+A clean 3-column grid (2-column on tablet, single column on mobile) of every town served, plain text, no card wrappers, no borders — just well-organized typography. Each town name ~15px, ink color, with a tiny location-pin icon to the left in sky blue. Group ~12-18 towns here; if the real business serves more than that, add a final item that's a text link rather than a town name: + 8 more areas → expanding the list inline or linking to a dedicated Service Areas page.
+Below the list, a CTA: outline-style button (not filled — this section's job is informational/confirming, not the hard conversion ask) — Don't see your area? Ask us →.
+Motion on scroll-into-view: Map pins fade/pop in with a slight stagger (Ashford pin first, slightly larger entrance, then surrounding pins ~60ms apart after) — gives the map a tiny moment of "populating" rather than appearing fully formed and static. City list fades up as one group, not staggered per-item (18 individual staggers is too fussy at that volume, same logic as the services secondary tier).
+Hover interaction: Map pins scale up slightly (~1.15x) on hover with a tooltip showing the town name, if pins don't already have visible labels. City list items in the text grid get the same underline-fade-in treatment as other text links, since each should link to its own location-specific landing page eventually (good for local SEO — a dedicated "/service-area/hilliard" page per town is what actually drives local search rankings, not just listing the name on the homepage).
+Technical details:
+•	Build the custom map as a static SVG, not a canvas/JS map library — far lighter weight, fully stylable to match the brand palette exactly, and doesn't need external API keys or rate limits
+•	If true geographic accuracy matters for the real build later, trace the actual county/region outline from a simplified GeoJSON source rather than hand-drawing an approximate blob
+•	Each city list item should be a real link even in placeholder form
+What NOT to do:
+•	Don't embed a literal Google Maps iframe — slow, off-brand visually, and both your reference examples already lean on this in a way that looks dated
+•	Don't list 30+ towns in a flat unstyled wall of text — group/truncate with a "show more" pattern instead
+•	Don't make the map decorative-only with no real pins/markers — a map with no points of interest doesn't actually communicate coverage, it's just a shape
+•	Don't use red pins (Google Maps' default pin color) — breaks the palette discipline for no reason; the brand's own orange works fine as the "you are here" marker
+8. Testimonials section
+Section header:
+Small label above heading: Customer reviews, sentence case, sky blue or muted. Main heading: "Don't just take our word for it." Subtext beneath, muted #5C6B77: "500+ homeowners and businesses across Ashford trust us with their comfort. Here's what a few of them have to say."
+Section background: shift to #DDF0FA (ice tint), full-width — same logic as the trust strip earlier, using a tinted background as a section divider instead of a hard border line. Testimonials sitting on a slightly different background than the white sections around it also gives this section a feeling of being "set apart," appropriately, since it's the credibility centerpiece of the page.
+Layout: Not a generic 3-card row (the most common, most templated pattern — both your reference sites' competitors almost certainly do this). Instead, a horizontally scrolling carousel of review cards, but with the FIRST card pinned/larger as a featured testimonial, and the remaining cards smaller and scrollable beside it. On mobile this naturally collapses to one full pattern — swipeable single-card-at-a-time carousel.
+Featured card (first, larger):
+White background, generous padding, rounded corners ~16px, soft shadow (diffuse, no hard edge). Contains: 5-star row in amber/orange at the top, a longer-form quote (2-3 sentences, real specific detail — not "great service!" but something like a specific problem solved), reviewer name + first initial of last name (Marcus T.) for privacy-conscious realism, small label beneath the name noting what service they used (AC installation, June 2025), and a tiny "Google" or platform attribution mark — small, monochrome, not a big colorful badge.
+Secondary cards (scrollable row beside/after it):
+Smaller version of the same card structure — shorter quotes (1-2 sentences), same star row, same name/service-label pattern. 4-6 of these in the scrollable set.
+Scroll/carousel interaction:
+Horizontal scroll-snap (CSS scroll-snap-type, not a heavy JS carousel library) — feels native, smooth, lightweight. Small left/right arrow controls appear on desktop hover over the section, hidden by default to keep the section visually calm until someone engages with it. On mobile, this is just a natural swipeable row with scroll-snap doing the work — no visible arrows needed, swipe affordance is implied by the partially-visible next card peeking in from the right edge.
+A thin progress indicator (small dots or a thin line, not a bulky dot-pagination row) beneath the cards shows scroll position subtly.
+Motion on scroll-into-view: Featured card fades up first, secondary cards fade in as a connected group immediately after — same restrained staggering logic as previous sections, don't stagger every single card individually at this point in the page, the page has already established its "fade up on entry" rhythm and doesn't need to keep re-proving it elaborately.
+Hover interaction: Cards lift very slightly on hover (translateY -2px to -4px, shadow deepens slightly) — small enough to feel responsive, not so much it feels like the card is trying to escape the page.
+Technical details:
+•	Pull real reviews via a Google Reviews API/widget if this becomes a real build — never hand-write fake reviews for an actual client site, that's a quick way to lose trust (and potentially violate platform terms) if discovered; for this portfolio piece, clearly placeholder/fictional content is fine since it's not representing a real business
+•	Lazy-load any reviewer avatar images if you use them; initials-in-a-circle (matching the avatar style used elsewhere, like in dropdown contact cards) is a lighter-weight and perfectly credible alternative to real photos here
+•	Keep total review count language consistent with what's stated in the hero/trust strip — don't let "500+ reviews" in the hero and "600+ reviews" down here contradict each other
+What NOT to do:
+•	Don't use a generic uniform 3-card grid with identical-sized cards — it's the single most common, least memorable testimonial pattern in this entire industry
+•	Don't use stock "headshot" photos for reviewers — initials or no avatar at all is more honest than a stock photo pretending to be a real customer
+•	Don't auto-rotate the carousel on a timer — autoplaying carousels are widely disliked, hurt accessibility, and pull focus away from whatever someone is actually trying to read; let scroll/swipe be user-driven only
+•	Don't write vague review copy ("Great service, highly recommend!") — specific, slightly imperfect-sounding language reads as far more authentic than polished marketing-speak
+9. FAQ section
+Section header:
+Small label above heading: Common questions, sentence case, sky blue or muted. Main heading: "Questions? We've got answers." Subtext beneath, muted #5C6B77, optional: "Still not sure? Call us — a real person picks up, every time." (this line does double duty as both context and a soft trust signal).
+Background: back to #FAFBFC (plain), continuing the rhythm of alternating tinted/plain backgrounds section by section established earlier (hero plain → trust strip tinted → services plain → why-us plain → service area plain → testimonials tinted → FAQ plain). That alternation is doing real work for pacing even when it's not perfectly every-other-section; the point is the page never goes more than 2-3 sections without a background shift to reset visual energy.
+Layout: Single column, constrained max-width (~720-760px, narrower than the full content width) and centered — FAQ content is read top-to-bottom by someone scanning for one specific answer, so a narrower column keeps line lengths comfortable and the whole thing feels less like a sprawling wall and more like a tidy reference list.
+Accordion structure:
+Each question is a full-width row, white background, hairline border #E5E9EC (or no border, just a divider line between items — pick one, don't do both), generous padding (~20-24px vertical). Question text ~16-17px, weight 500, ink color. A plus/chevron icon on the right side of each row, sky blue #2E9FE0.
+Only one item open at a time (standard accordion behavior) OR allow multiple open — multiple-open is slightly more user-friendly for a "compare a few answers" use case and doesn't have a real downside here, so lean toward allowing multiple open simultaneously rather than forcing single-open.
+On open: icon rotates 45° (plus becomes an x) or chevron rotates 180°, answer content expands beneath the question using a height auto-animation (max-height transition or, better, the native HTML <details>/interpolate-size approach if the build target supports it — far less janky than manually animating height with JS). Answer text ~15px, muted #5C6B77, generous line-height for readability, appears with a slight fade alongside the height expansion rather than just popping in instantly.
+Suggested question set (range across booking logistics, trust, and technical, not just one category):
+•	What HVAC services do you offer in Ashford?
+•	Do you offer 24/7 emergency repair?
+•	How much does a typical repair or installation cost?
+•	What areas do you serve?
+•	Do you offer financing?
+•	How do I know if I need a repair or a full replacement?
+•	Are your technicians licensed and insured?
+•	Do you offer maintenance plans?
+Motion on scroll-into-view: The whole accordion list fades up as one group when it enters the viewport — individual item stagger isn't necessary here, the open/close interaction itself is where the motion budget for this section should go, not the entrance.
+Hover interaction: Question row background shifts to a very subtle #FAFBFC-to-white-ish tint shift (barely perceptible, just enough to confirm it's interactive) on hover, cursor becomes pointer across the entire row (not just the icon) — full-row click target, important for mobile tap targets too.
+Technical details:
+•	Use semantic, accessible accordion markup (<details>/<summary> natively handles a lot of this for free — keyboard accessible, screen-reader friendly, no JS required for basic open/close) rather than a fully custom JS-built accordion unless you need animation control native <details> can't give you
+•	Mark this section up with FAQ schema (structured data) if this becomes a real build — this is one of the few places where structured data directly produces a visible SEO benefit (FAQ rich snippets in search results)
+•	Keep answers genuinely short — 2-4 sentences max; if an answer needs more space than that, it should be a blog post or dedicated page, linked from a shorter FAQ answer, not crammed into the accordion
+What NOT to do:
+•	Don't open all FAQ items by default — defeats the purpose of an accordion and creates a long wall of text on page load
+•	Don't write answer copy that's just a teaser ("Contact us to find out!") — that's a bait-and-switch that erodes the exact trust this section exists to build; actually answer the question, then offer the CTA as a bonus, not a requirement
+•	Don't use a JS height-animation hack that causes jank/flicker — if you can't get a smooth accordion animation working cleanly, a clean instant show/hide is better than a janky animated one
+•	Don't make this the longest section on the page — 6-8 questions is the right range; more than that, link out to a full FAQ/help page instead
+10. Final CTA section
+Section header: none in the small-label style used elsewhere — this section IS the heading, full stop. It's the page's last and biggest swing at conversion before the footer, so it should feel like a clear closing statement, not another content section with a label-heading-subtext formula.
+Layout: Full-width band, generous vertical padding (~80-100px), background #1A2733 (deep ink) — this is the only other full-bleed dark moment on the page besides the utility bar, and using it here deliberately signals "this is different from everything above it," which is exactly the weight a closing CTA needs. Centered content, max-width constrained (~640-680px) so the text block doesn't sprawl edge-to-edge on wide screens.
+Content, centered, top to bottom:
+Heading, large (~36-40px), white, rounded display font, weight 600: "Your comfort can't wait. Let's fix that." Subtext beneath, ~17-18px, #A7B2BB (muted white/ink-tinted), one line: "Same-day appointments available across Ashford and the surrounding area."
+CTA row beneath, centered, two buttons:
+•	Primary: filled #FF7A3D, white text, larger than the nav/hero versions (~16-17px text, generous padding) — "Schedule Service"
+•	Secondary: this time, instead of an outline button (which was the hero's secondary treatment), use a plain white-text link with the phone icon and number — visually quieter than a bordered button against a dark background, but still clearly present: "or call (614) 555-0142"
+Small reassurance line beneath the buttons, smallest text in the section (~13px), #5C6B77-equivalent-but-lighter for dark background, something like: "No obligation. No pressure. Just honest answers."
+Background texture: keep it flat ink — don't add a background photo or gradient here. After a page full of photography, color blocks, and cards, a flat dark band with nothing but type and two buttons reads as confident and intentional, almost like the page exhaling before the footer. Resist the urge to decorate this section.
+Motion on scroll-into-view: Simple fade-up for the whole content block as one unit, no internal stagger — by this point in the page the "fade up on scroll" pattern is already well-established, repeating it here with restraint (one motion, not a sequence) is more appropriate for a closing statement than another elaborate staggered entrance.
+Hover interaction: Primary button gets a very slight brightness/lift on hover (subtle, ~5% lighter or a barely-perceptible scale to 1.02) — same as every other primary button on the site, consistency matters more than novelty here. The phone-number link gets the same underline-fade-in used everywhere else.
+Technical details:
+•	This section's button should link to the exact same booking flow/form as every other "Schedule Service" CTA on the page — no separate or different destination, consistency in the conversion path matters
+•	Make sure white text on #1A2733 meets contrast accessibility standards (it will, by a wide margin, but worth stating as a checkpoint)
+What NOT to do:
+•	Don't add a background photo with a dark overlay here — it's been done already in the hero conceptually (color block behind photo), repeating "photo + overlay + text" as the closing section would feel redundant and is also exactly what Site 1's hero did, which we identified as a weak pattern
+•	Don't add a form directly in this section — keep it to two clear actions (button, phone link); a form here competes with the hero's form/CTA and creates two different "starting points" for the same action, confusing the conversion path
+•	Don't make this section short/cramped — it needs to feel like a deliberate full pause, not a quick afterthought before the footer
+________________________________________
+11. Footer
+Layout: Full-width, background #1A2733 (same ink as the CTA section above it — they should feel like one continuous dark zone, footer flowing directly out of the CTA band with no light section breaking them up). Generous padding, multi-column grid on desktop (4-5 columns), collapsing to stacked accordions or simple vertical groups on mobile.
+Column 1 — brand block:
+Logo wordmark in white, small tagline beneath (~14px, muted): "Comfort, the way home should feel." Beneath that, social icons if relevant (small, outline style, muted white, brighten on hover) — and the same trust line used in the hero, restated quietly: "Licensed & insured · Serving Ashford since 2008."
+Column 2 — Heating & Cooling:
+List of links: Furnace Repair, Furnace Installation, AC Repair, AC Installation, Heat Pumps, Mini-Splits. Heading above the list, small, muted, uppercase-tracking or sentence case — pick whichever style you used for "section labels" earlier in the page and stay consistent here too.
+Column 3 — Air Quality & More:
+Duct Cleaning, Humidifiers, Air Purifiers, Water Heaters, Smart Thermostats, Zoning Systems.
+Column 4 — Company:
+About Us, Service Areas, Commercial HVAC, Maintenance Plans, Financing, Reviews, Careers (even a placeholder careers link adds realism), Blog.
+Column 5 — Get in touch:
+Phone number (white, bold, larger than surrounding text — still the most important piece of info even in the footer), email address, physical address if applicable, and a repeated small "Schedule Service" button (outline style on dark background, not filled — by the footer, this is the third or fourth time the CTA has appeared, an outline version is enough reinforcement without shouting as loud as the hero/final-CTA versions).
+Bottom bar (beneath the column grid, separated by a hairline rgba(255,255,255,0.1) border):
+Left: copyright line, small, muted — © 2026 Hearth & Air Co. All rights reserved. Right: small links — Privacy Policy, Terms of Service, Sitemap. All ~12-13px, muted white.
+Hover interaction: All footer links get the same underline-fade-in treatment used consistently across the entire site (nav, trust strip linked items, service area city list, FAQ — by now this single hover pattern has been the site's one consistent "this is a link" signal everywhere, which is exactly the kind of small repeated detail that makes a site feel cohesively designed rather than assembled from different templates).
+Motion: None needed on scroll-entry for the footer — it's utility, not a content moment; by the time someone reaches it they're looking for a specific link, not absorbing a designed experience.
+Technical details:
+•	Footer link columns double as a manual sitemap — genuinely useful for SEO internal linking even beyond their literal navigation purpose
+•	Make sure the footer's service links point to real (or realistically placeholder) URLs matching the nav dropdown structure from Section 2 — Heating Repair in the nav dropdown and Furnace Repair in the footer should be the same destination if they're the same service, don't let naming drift between the two
+What NOT to do:
+•	Don't cram every single service from the bento grid into the footer as a flat undifferentiated list — group them the same way the services section grouped them (by category), maintaining the same mental model throughout the site
+•	Don't make footer text so small or low-contrast it becomes an accessibility problem — muted doesn't mean illegible, keep contrast ratios in mind even at the smallest sizes used
+•	Don't skip the bottom bar (copyright/legal links) — its absence is one of those things that subconsciously reads as "unfinished" even to visitors who'd never consciously notice it being there
+
+
+Inner Pages:
+Booking / Contact page
+Page-level layout: Unlike the homepage, this page should NOT be a long scroll of sections. It's a task page — someone arrived here to do one specific thing (book, call, or ask a question), so the layout compresses into essentially one viewport of real content plus a short trust/FAQ tail beneath it. Two-column split for the main area, roughly 50/50 or 55/45, form to one side, context/trust to the other.
+________________________________________
+1. Page header (replaces the usual hero)
+No full hero treatment here — no angled photo, no big illustration moment. This page's job is utility, not persuasion (the persuasion already happened upstream), so the header should be small and direct. Small label above: Get in touch, sky blue, sentence case. Heading, ~32-36px (smaller than homepage hero, since this isn't trying to make an emotional first impression, just orient the visitor): "Let's get your comfort sorted." One muted subtext line beneath: "Book online in under a minute, or call us directly — a real person answers, day or night."
+Background: plain #FAFBFC, no color block, no photo. Padding above/below noticeably tighter than the homepage hero (~48-64px vs ~100-120px) — this page should feel like it gets to the point fast.
+________________________________________
+2. Main content — left column: the form
+This is the centerpiece of the entire page, so it earns the most design attention.
+Container: White card, rounded corners ~16px, hairline border #E5E9EC or a very soft diffuse shadow instead of a border — pick shadow if the page background and card are both near-white, since a hairline border can disappear into a near-white background and the card loses definition. Generous internal padding (~32-40px).
+Form structure, top to bottom:
+A short progress-free, single-screen form (NOT a multi-step wizard) — for a "my AC is broken" mindset, a multi-step form with a progress bar adds friction and feels like a chore. One screen, logically grouped fields, big "Submit" button at the end.
+Fields, grouped with subtle spacing between groups rather than one undifferentiated stack:
+Group 1 — who you are:
+•	First name / Last name (side by side, 2-column on desktop, stacked on mobile)
+•	Phone number (full width) — phone, not email, should be the primary required contact method; for HVAC, people expect a callback, not an email reply
+•	Email (full width, marked optional if you want to lower friction further)
+Group 2 — what's going on:
+•	Service needed — this should be a select/dropdown or a set of selectable pill-buttons (Heating, Cooling, Air Quality, Maintenance, Commercial, Not sure) rather than a free-text field. Pill-buttons are more inviting than a dropdown — they're tappable, visual, lower-effort than typing, and they let you route the lead behind the scenes without making the visitor feel like they're filling out a form.
+•	Urgency — a similar pill-button row: Emergency (today) / This week / Just exploring options. This single field does enormous work — it lets you visually and operationally prioritize emergency leads differently from someone just browsing, and emotionally it reassures an anxious visitor that "emergency" is a real, respected category, not something they have to awkwardly explain in a text box.
+•	Anything else? — a textarea, clearly marked optional, 3-4 rows max, placeholder text like "Tell us what's happening — we'll be ready when we call."
+Group 3 — when:
+•	Preferred contact time — simple pill row: Morning / Afternoon / Evening / Anytime — small detail, but it signals the business actually respects the visitor's time rather than just collecting a lead and calling whenever.
+Submit button: Full width, filled #FF7A3D, white text, larger than standard buttons (~16-17px, generous vertical padding ~16px) — this is the single most important click target on the entire website, it should feel substantial, not like a small afterthought button. Label: Request service rather than generic "Submit" — always label a submit button with the actual outcome, never the generic verb.
+Beneath the button, small reassurance text, ~13px, muted: "We typically respond within 15 minutes during business hours." — a specific, credible-sounding number does more trust-building work here than a vague "We'll be in touch soon."
+Pill-button styling (service needed, urgency, contact time):
+Unselected state: white/transparent background, 1.5px border #E5E9EC, ink text, rounded full pill shape. Selected state: background #DDF0FA (ice tint), border #2E9FE0, text shifts to the darker blue stop (#185FA5-equivalent) — never orange for selected-state here, since orange is reserved for the single final submit action; using it on intermediate selections would dilute the moment when it actually matters.
+Form field styling generally: Inputs should have generous height (~44-48px, comfortably tappable on mobile), rounded corners matching the card's radius logic (slightly smaller, ~8px), a light #F1EFE8-ish or near-white fill with a hairline border, shifting to a #2E9FE0 border + very subtle blue glow ring on focus — focus states matter a lot on a form page, make them unmistakable.
+Motion: Form fields don't need entrance animation (it's a task, not a story — by this point in the design system, restraint around motion has been the consistent choice, and a form is the place that benefits most from zero unnecessary motion). The ONE animation that matters here: on successful submit, the form content fades out and is replaced by a confirmation state (see below) rather than redirecting to a separate "thank you" page — keeps the visitor in context, doesn't lose the trust/contact info sitting in the right column.
+Confirmation state (after submit): Card content swaps to: a simple checkmark icon in #2E9FE0 or #FF7A3D, heading "Got it — we're on it.", body text confirming what happens next ("Someone from our team will call you at [phone number they entered] within 15 minutes."), and a secondary note for true emergencies: "Need us right now? Call (614) 555-0142 — don't wait on us to call you back." This last line matters more than it looks like it should: a form that says "we'll call you" without an emergency escape hatch is a real liability for someone whose furnace just died at 11pm.
+________________________________________
+3. Main content — right column: context and trust
+This column's job is to remove any remaining hesitation about using the form instead of just calling, and to give an immediate alternative for anyone who'd rather not fill out a form at all.
+Top block — direct contact card:
+Smaller white/tinted card (or no card, just well-organized type on the page background — test both, but a light #DDF0FA tinted card probably reads better here since it visually separates "alternative path" from "main task"). Contains: phone icon + large phone number (bigger text than anywhere else on this page besides the heading — (614) 555-0142, clickable tel: link), label beneath 24/7 emergency line — always answered. Beneath that, a secondary smaller line: email address, also clickable (mailto:).
+Middle block — what happens next (mini process):
+A simple 3-step vertical list, NOT a flashy animated stepper — small numbered circles (1, 2, 3) in sky blue, connected by a thin vertical line, each step a short bold label + one-line description:
+1.	You reach out — Fill out the form or call directly.
+2.	We confirm details — A real person calls to confirm the issue and timing, usually within 15 minutes.
+3.	We show up and fix it — On time, in uniform, with upfront pricing before any work starts.
+This section does quiet but real work: it answers the unspoken anxious question "what actually happens after I click submit," which a lot of HVAC sites (including both your reference sites) never address at all.
+Bottom block — small trust reinforcement:
+A condensed repeat of the homepage trust strip, but smaller and quieter — just 3 items this time, not 5 (this page already has plenty going on, don't re-run the full list): Licensed & insured · 4.9★ rated · Same-day availability. Plain text + small icons, no card wrapper, sitting quietly at the bottom of the column.
+________________________________________
+4. Below the fold — short FAQ tail
+A condensed version of the homepage FAQ accordion — only 3-4 questions, specifically the ones most relevant to someone who's already on the contact page and might still be hesitating: "Is there a fee just for someone to come look?", "How fast can someone get here?", "Do you offer financing?" Same accordion styling/behavior as the homepage version, for consistency, just a shorter list. Heading above it, small: "A few quick answers before you go."
+________________________________________
+Mobile layout
+The two-column split stacks: form first (it's the primary task, should never be pushed below secondary content on mobile), then the phone/contact card, then the 3-step process, then trust line, then FAQ tail. The phone number in the contact card should be even more prominent on mobile than desktop — for a lot of visitors on a phone, tapping to call is genuinely faster than filling out the form, and the design shouldn't fight that instinct.
+________________________________________
+Technical details
+•	Form should validate inline (on blur, not just on submit) — phone number format, required fields — with small, calm inline error text in #A32D2D-equivalent red, not aggressive red alert boxes
+•	Phone and email fields should use proper type="tel" and type="email" so mobile keyboards switch to the right layout automatically
+•	Pill-button groups should be implemented as actual radio/checkbox inputs under the hood (styled to look like pills) for accessibility and so the form works without JS as a baseline
+•	Submit should show a loading state (button text changes to "Sending..." with a small spinner, button briefly disabled) rather than appearing to do nothing for the 1-2 seconds a real network request takes
+What NOT to do
+•	Don't build this as a multi-step wizard with a progress bar — adds friction for a use case that wants speed
+•	Don't make every field required — required: name, phone, service type, urgency. Optional: email, message, contact time preference. Fewer required fields measurably increases form completion
+•	Don't redirect to a separate "/thank-you" page after submit — keeps the visitor anchored to the phone number and next-steps info that's still sitting right there in the layout
+•	Don't bury the phone number — even though this is "the booking page," a meaningful percentage of visitors will always prefer calling, and fighting that with a form-only design actively loses leads
+•	Don't use a generic "Submit" button label — always state the outcome
+Service detail page (template — e.g. /heating/furnace-repair, reused across all 12+ services)
+This page has a different job than the booking page: it needs to inform AND convert, for someone who's mid-research, possibly comparing you against 2-3 other companies in another tab. It can be longer and more persuasive than the booking page, but every section still earns its place — no padding for padding's sake.
+________________________________________
+1. Breadcrumb + page header
+Small breadcrumb row above everything, ~13px, muted: Home / Heating / Furnace Repair — each segment a link except the current page. This matters more than it looks like it should: it's a quiet trust signal (organized site = organized business) and it's genuinely useful for SEO internal linking.
+Header layout: similar restraint to the booking page — not a full illustrated hero, but slightly more substantial since this page is doing persuasion work. Small label above heading: Heating services, sky blue. Heading, ~36-40px: "Furnace Repair in Ashford, OH" — yes, include the service + location directly in the H1, this is one of the highest-leverage local SEO moves on the entire site and costs nothing in design terms. Subtext beneath, muted: one sentence on the core promise — "Same-day diagnosis, upfront pricing, and repairs done right — so you're not stuck in the cold."
+Two CTAs side by side, same hierarchy as the homepage hero: filled orange "Schedule Repair" (note: button label changes per-service — "Schedule Repair" here, would be "Get a Free Estimate" on an installation page, "Schedule Service" generically elsewhere — specificity in button labels compounds across the site) + outline phone button.
+Right side or background accent: small angled-cut-corner photo, relevant to this specific service (a furnace, not a generic AC unit) — this is a place where reusing the exact same hero photo across all 12 service pages would quietly undercut credibility; each page needs its own accurate photo.
+________________________________________
+2. Quick-answer block (the "why am I here" section)
+Directly beneath the header, before any selling — a short, scannable block answering the most likely reason someone landed here. This is new compared to the homepage's structure, and it's important for service pages specifically because visitors arrive via Google search with a specific question already in mind, not just browsing.
+Layout: a light #DDF0FA tinted card, full width within the content column, icon + 2-3 short scannable lines:
+•	Common signs you need furnace repair: strange noises, weak airflow, rising energy bills, the furnace short-cycling or not turning on at all.
+•	Average response time: most repairs scheduled same-day or next-day.
+•	Typical cost range: "$150–$600 depending on the issue" (a real range, even approximate, builds far more trust than hiding pricing entirely — price-shy HVAC sites are a real pattern, and breaking from it is a differentiator).
+This block should feel like a fast, honest answer key, not a sales pitch — the persuasion comes after.
+________________________________________
+3. The problem → solution narrative
+Two-column section (alternate photo side per page — odd-numbered services photo-left, even-numbered photo-right, or simply alternate from whatever the previous section did, maintaining the same rhythm-through-alternation principle used on the homepage).
+Heading: "Is your furnace trying to tell you something?" Short paragraph (3-4 sentences) written specifically for this service — not generic filler, actual furnace-specific content (short-cycling, pilot light issues, strange smells, etc.). This is also where the page accrues real SEO value, so it shouldn't be thin — aim for genuine substance, 150-250 words, broken into short paragraphs rather than one dense block.
+Below the paragraph: a short list of specific symptoms as a clean checklist (small check icons in sky blue, not bullet dots) — Loud banging or rattling noises / Furnace won't stay on / Uneven heating room to room / Spike in your gas bill / Yellow instead of blue pilot light flame.
+________________________________________
+4. What's included (the actual service scope)
+This is the section both your original reference sites skipped almost entirely, and it's a real gap — visitors comparing quotes want to know exactly what they're paying for.
+Layout: simple numbered or icon-led list, NOT another bento grid (the homepage already used that pattern for the services overview; repeating the exact same visual pattern here would feel like the page ran out of ideas — variety in section structure, not just content, is part of what keeps a multi-page site feeling crafted).
+Heading: "What's included in a furnace repair visit"
+1.	Full diagnostic inspection — we check the whole system, not just the obvious symptom
+2.	Upfront written quote — approved by you before any work begins
+3.	Repair using quality parts — manufacturer-grade, not the cheapest available substitute
+4.	System test before we leave — we don't consider the job done until it's actually working
+5.	90-day workmanship guarantee — covered if something we fixed fails again
+Simple vertical layout, numbers in filled sky-blue circles, connected by a thin line (visually consistent with the "what happens next" stepper used on the booking page — reusing that exact pattern here is intentional, it's becoming a recognizable site-wide motif for "sequential process," which is a smart kind of repetition, distinct from the bad kind of repetition like reusing the same hero photo).
+________________________________________
+5. Pricing transparency block
+Heading: "Honest, upfront pricing — always" Short intro line, then either a simple price-range table (Diagnostic fee / Common repairs / Major repairs, each with an approximate range) OR, if exact numbers aren't appropriate for a portfolio piece, a clear statement of the pricing philosophy instead: flat-rate quoting, no hourly surprises, free estimate on replacements. Background: light tint card again (#DDF0FA), visually similar treatment to the quick-answer block near the top — these two "trust-the-numbers" moments should feel like they belong to the same family.
+________________________________________
+6. Related services (cross-sell, quietly)
+Small section, NOT another full bento grid — a simple horizontal row of 3-4 compact cards: Furnace Installation, Heat Pump Repair, Maintenance Plans, Indoor Air Quality. Heading above: "You might also need". This is where the page does quiet internal-linking/SEO work and gently surfaces the upsell (repair → maybe you actually need a replacement) without being pushy about it — small cards, icon + label only, no heavy description.
+________________________________________
+7. Mini testimonial (service-specific if possible)
+A single featured quote, ideally one specifically about furnace repair rather than a generic homepage review — "Specificity matching the page topic" is a small but real trust multiplier; a furnace repair page showing a quote about a great AC installation experience is a subtle mismatch that undercuts relevance. One card, same visual style as the homepage's featured testimonial card, but just one, not a full carousel — this page doesn't need to re-prove overall credibility (the homepage trust strip + testimonials already did that), it just needs one well-placed reinforcement.
+________________________________________
+8. FAQ (service-specific)
+Same accordion component as homepage/booking page, 4-5 questions specific to furnace repair: "Can a furnace be repaired or does it need replacing?", "How long does a typical repair take?", "Do you work on all furnace brands?", "Is there a fee if you can't fix it on the spot?" — this is one of the highest-value SEO sections on the entire page, since these are near-exact phrasings of real search queries.
+________________________________________
+9. Final CTA
+Reuse the homepage's final CTA section exactly (same dark #1A2733 band, same structure) but with service-specific copy: "Your furnace can't wait. Let's get it fixed." — consistency here is good, this section's whole job is to be an unmistakable, recognizable "okay, now act" moment, and visitors having seen it before (if they came from the homepage first) reinforces rather than bores.
+________________________________________
+Motion (page-wide)
+Same restrained logic as the homepage — sections fade up on scroll-into-view, single-unit (not heavily staggered) for most sections, the numbered "what's included" list can stagger gently item-by-item since there's only 5 items, not 12. No new motion patterns introduced on this page — by now the site's motion vocabulary should feel finished, inner pages should draw from it, not expand it.
+Technical details
+•	This entire page should be a reusable template/component structure where only specific fields change per service: service name, header photo, symptom list, scope-of-work list, pricing range, FAQ set, related-services links — build it as data-driven from day one, since you're committing to 12+ of these
+•	H1 should always follow the [Service] in [City], OH pattern for consistent local SEO structure across every page
+•	Each service page needs unique meta title/description — don't let template reuse become content duplication in the <head>
+What NOT to do
+•	Don't reuse the exact same body photo across all 12 service pages — breaks credibility fast if someone notices (and people do notice)
+•	Don't reuse the homepage's bento-grid pattern for "what's included" — repeating the same layout shape across different content types makes the page feel templated even when the content itself is unique
+•	Don't hide pricing entirely — a price range or clear pricing philosophy outperforms total silence on cost
+•	Don't write thin, generic 2-sentence "service description" content — this page carries real SEO weight and deserves genuine substance
+•	Don't skip the service-specific FAQ in favor of just linking to the homepage FAQ — the specific long-tail questions are exactly what ranks
+9:06 pm
+About / Our Story page
+This page has a different emotional job than every other page on the site: it's not optimizing for conversion speed, it's building the "family-owned, trustworthy" feeling the whole brand is built on. Someone reading this page is already past "do they offer this service" and into "do I trust these specific people in my house." Slower pacing, more narrative, more photography, is appropriate here in a way it wasn't anywhere else.
+________________________________________
+1. Page header
+Smaller than the homepage hero but more personal than the service-page header. Small label: Our story, sky blue. Heading, ~36-40px: "Eighteen years of keeping Ashford comfortable." Subtext, muted, slightly longer than other pages' subtext (1-2 sentences instead of one) since this page's whole register is more conversational: "What started as one guy with a van and a toolbox is now a team of 14 — but the way we treat your home hasn't changed."
+No CTA buttons in this header — unusual for the site, deliberate. This page opens with story, not a sales ask; the CTA will earn its place further down once trust has been built, not before.
+Background: plain #FAFBFC. No photo in the header itself — save the first real photo moment for the section right below, where it can do more work alongside the founding story.
+________________________________________
+2. The founding story
+Two-column, photo left (angled-cut-corner, same signature frame, but here it should be something more personal than the homepage's action-shot — ideally an older/archival-feeling photo, or a portrait of the founder, something that signals "real history" rather than "stock present-day contractor").
+Heading: "It started with a broken furnace and a promise." Real narrative copy, written in first person if plausible ("In 2008, I was a technician at a big national chain, and I hated watching homeowners get upsold on repairs they didn't need...") — 200-300 words, genuinely told as a story with a beginning, a turning point, and where it led, not a corporate "About Us" paragraph restating the homepage's differentiators in slightly different words.
+This is the one page on the site where longer-form, slower paragraph writing is appropriate — everywhere else has been built around scanning and fast decisions; here, someone willing to read 300 words about your founding story is signaling real interest, and rewarding that with depth (not bullet points) is the right call.
+________________________________________
+3. Values, shown through specifics not labels
+The homepage's "why choose us" section already covered concrete differentiators (pricing, guarantees, scheduling). This page shouldn't repeat that list — instead, it should go one level deeper into why those policies exist, told as small values-in-action moments rather than another icon-and-label grid.
+Layout: 3 stacked story-blocks, alternating photo side, NOT a grid — grids feel transactional, and this section wants to feel reflective.
+Each block: small photo (could be candid team photos, a truck, a workspace detail), a short value-statement heading (~22-24px), and 2-3 sentences of specific, slightly anecdotal copy:
+•	"We don't upsell. Ever." — "Years ago, a technician I trained almost talked a customer into a full system replacement for what turned out to be a $40 part. We let him go that week. It's the one rule that's never bent."
+•	"Your home, treated like ours." — "Shoe covers, drop cloths, cleanup before we leave — every time, no exceptions. We've all been the homeowner waiting at the door, wondering if a stranger's about to track mud through the kitchen."
+•	"Real people answer the phone." — "No call centers, no scripts. If you call at 2am because your furnace died in January, you're talking to someone who can actually do something about it."
+This pattern — specific anecdote over generic claim — is the single biggest lever on this page for making "trustworthy" actually land rather than just being asserted.
+________________________________________
+4. Meet the team
+Heading: "The people who'll actually show up at your door." Subtext: "Every technician is background-checked, licensed, and someone we'd trust in our own home."
+Layout: grid of team member cards — but resist making this a sterile corporate-headshot grid. 3-4 columns desktop, each card: photo (square or angled-cut-corner small version, consistent crop across all), name, role (Lead Technician, Owner & Founder, Office Manager), and one short personal line that's NOT a job description — something humanizing: "Ohio native, dad of three, fixes furnaces faster than he admits." This single human detail per person does more trust-building than a polished bio paragraph would, and it's much more in keeping with "warm & approachable" than a stiff corporate team grid.
+Hover interaction: very subtle — photo brightness lifts slightly, that's it. This section shouldn't feel gimmicky.
+________________________________________
+5. Milestones / timeline (optional but strong for an 18-year business)
+A simple horizontal (desktop) or vertical (mobile) timeline — NOT an elaborate animated scrollytelling piece, just a clean, restrained line with 4-5 markers:
+2008 — Founded with one van and one technician
+2013 — Expanded to commercial HVAC service
+2017 — Opened a second service vehicle, grew to a 6-person team
+2022 — Crossed 500 five-star reviews
+2026 — Serving Ashford and 12 surrounding communities
+Small dot markers on a thin horizontal line in sky blue, year + short label beneath each. This kind of section does real "established, not fly-by-night" work for an HVAC business specifically — longevity is a meaningful trust signal in a trade where fly-by-night contractors are a real, known risk in the customer's mind.
+________________________________________
+6. Community / local commitment (optional, strong for "warm" positioning)
+Small section, single photo + short paragraph: local sponsorships, donating a furnace replacement to a family in need annually, supporting a local youth sports team, whatever fits the fictional brand. This is a genuinely underused section in the HVAC category — both your reference sites had zero "we're part of this community beyond just doing business here" content, and it's exactly the kind of thing that separates "warm & trustworthy" from merely "competent."
+________________________________________
+7. Closing CTA
+Same final-CTA component reused from the homepage/service pages, but copy adjusted to match this page's more personal tone: "Ready to meet the team in person?" rather than the more urgent "your comfort can't wait" framing used elsewhere — this page's visitor isn't in crisis mode, they're doing trust diligence, so the CTA tone should match that calmer state rather than injecting urgency that doesn't fit the moment.
+________________________________________
+Motion (page-wide)
+Slightly more generous than other pages — story-block photos can fade in with a touch more delay/breathing room between them as the visitor scrolls, since this page is meant to be read more slowly. Timeline markers can pop in sequentially as they scroll into view, small stagger, since there are only 4-5 of them. Otherwise, same vocabulary as the rest of the site — fade-up on scroll, no new tricks introduced.
+Technical details
+•	Team member photos should be real (or realistically-styled placeholder) photography, not illustration or stock-generic headshots — this is the section where authenticity matters most on the entire site
+•	If built as a real client site, this page should be flagged as needing the most client input/content (real history, real team) — it can't be filled with placeholder-quality copy the way a service page sometimes can lean on template structure
+What NOT to do
+•	Don't reuse the homepage's "why choose us" icon-and-label list here — covered that ground already, this page needs to go deeper, not repeat
+•	Don't make the team grid feel like a corporate directory — skip formal job-title-only bios, include one human detail per person
+•	Don't open this page with a CTA button — let the story do its job first
+•	Don't write the founding story in generic third-person corporate voice ("Founded in 2008, Hearth & Air Co. has been committed to excellence...") — first-person, specific, slightly imperfect language is what makes a founding story actually readable
+•	Don't skip the timeline if the business has real history to show — longevity is one of the strongest trust signals available in this industry specifically
+________________________________________
+

@@ -1,0 +1,38 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "hAU0VRoCOmay-HQ71lx5z"
+uri = "file://artifacts/hearth-air/src/assets/hero-tech.png"
+type = "image"
+title = "HVAC technician working on AC"
+
+[[generated]]
+id = "Fh3dqG14Iifac_KfZeFSr"
+uri = "file://artifacts/hearth-air/src/assets/heating.png"
+type = "image"
+title = "Modern home furnace system"
+
+[[generated]]
+id = "ahTY1cIZiu_I1_btWmJQs"
+uri = "file://artifacts/hearth-air/src/assets/cooling.png"
+type = "image"
+title = "Residential AC unit"
+
+[[generated]]
+id = "RpsrJDmuYs7FE-Up1fuHU"
+uri = "file://artifacts/hearth-air/src/assets/air-quality.png"
+type = "image"
+title = "Home air purifier"
+
+[[generated]]
+id = "4CKI0YU96mc-OO42ZUQAU"
+uri = "file://artifacts/hearth-air/src/assets/commercial.png"
+type = "image"
+title = "Commercial rooftop HVAC"
+
+[[generated]]
+id = "z3Dq0QVYxEHHbtuRnCcVi"
+uri = "file://artifacts/hearth-air/src/assets/team.png"
+type = "image"
+title = "HVAC technician team"
