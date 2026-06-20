@@ -3,7 +3,15 @@ import { Phone } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 
-export function FinalCTA() {
+interface FinalCTASectionProps {
+  heading?: string;
+  subtext?: string;
+}
+
+export function FinalCTASection({
+  heading = "Your comfort can't wait. Let's fix that.",
+  subtext = "Same-day appointments available across Ashford and the surrounding area."
+}: FinalCTASectionProps) {
   return (
     <section className="bg-[#1A2733] py-20 md:py-28">
       <div className="max-w-[680px] mx-auto px-4 sm:px-6 text-center">
@@ -14,16 +22,16 @@ export function FinalCTA() {
           transition={{ duration: 0.5 }}
         >
           <h2 className="text-3xl sm:text-[36px] md:text-[40px] font-semibold text-white mb-6 leading-tight">
-            Your comfort can't wait. Let's fix that.
+            {heading}
           </h2>
           <p className="text-[17px] sm:text-[18px] text-[#A7B2BB] mb-10">
-            Same-day appointments available across Ashford and the surrounding area.
+            {subtext}
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-5 mb-8">
-            <button className="w-full sm:w-auto bg-[#FF7A3D] text-white px-10 py-4 rounded-lg font-medium text-[16px] hover:bg-opacity-90 transition-colors">
+            <Link href="/contact" className="w-full sm:w-auto bg-[#FF7A3D] text-white px-10 py-4 rounded-lg font-medium text-[16px] hover:bg-opacity-90 transition-colors">
               Schedule Service
-            </button>
+            </Link>
             <a href="tel:6145550142" className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-medium text-[16px] text-white hover:bg-white/10 transition-colors">
               <Phone className="w-4 h-4" />
               <span>(614) 555-0142</span>
@@ -37,6 +45,10 @@ export function FinalCTA() {
       </div>
     </section>
   );
+}
+
+export function FinalCTA() {
+  return <FinalCTASection />;
 }
 
 export function Footer() {
@@ -65,19 +77,19 @@ export function Footer() {
             <div>
               <h4 className="text-white font-medium mb-4 text-[15px]">Services</h4>
               <ul className="space-y-3">
-                <li><Link href="#" className="text-[#A7B2BB] hover:text-[#2E9FE0] text-[14px] transition-colors">Heating</Link></li>
-                <li><Link href="#" className="text-[#A7B2BB] hover:text-[#2E9FE0] text-[14px] transition-colors">Cooling</Link></li>
-                <li><Link href="#" className="text-[#A7B2BB] hover:text-[#2E9FE0] text-[14px] transition-colors">Air Quality</Link></li>
-                <li><Link href="#" className="text-[#A7B2BB] hover:text-[#2E9FE0] text-[14px] transition-colors">Commercial</Link></li>
+                <li><Link href="/service/furnace-repair" className="text-[#A7B2BB] hover:text-[#2E9FE0] text-[14px] transition-colors">Heating</Link></li>
+                <li><Link href="/service/ac-repair" className="text-[#A7B2BB] hover:text-[#2E9FE0] text-[14px] transition-colors">Cooling</Link></li>
+                <li><Link href="/service/air-quality" className="text-[#A7B2BB] hover:text-[#2E9FE0] text-[14px] transition-colors">Air Quality</Link></li>
+                <li><Link href="/service/commercial-hvac" className="text-[#A7B2BB] hover:text-[#2E9FE0] text-[14px] transition-colors">Commercial</Link></li>
               </ul>
             </div>
             <div>
               <h4 className="text-white font-medium mb-4 text-[15px]">Company</h4>
               <ul className="space-y-3">
-                <li><Link href="#" className="text-[#A7B2BB] hover:text-[#2E9FE0] text-[14px] transition-colors">About Us</Link></li>
+                <li><Link href="/about" className="text-[#A7B2BB] hover:text-[#2E9FE0] text-[14px] transition-colors">About Us</Link></li>
                 <li><Link href="#" className="text-[#A7B2BB] hover:text-[#2E9FE0] text-[14px] transition-colors">Service Areas</Link></li>
                 <li><Link href="#" className="text-[#A7B2BB] hover:text-[#2E9FE0] text-[14px] transition-colors">Financing</Link></li>
-                <li><Link href="#" className="text-[#A7B2BB] hover:text-[#2E9FE0] text-[14px] transition-colors">Contact</Link></li>
+                <li><Link href="/contact" className="text-[#A7B2BB] hover:text-[#2E9FE0] text-[14px] transition-colors">Contact</Link></li>
               </ul>
             </div>
           </div>

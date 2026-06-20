@@ -4,6 +4,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
+import Contact from "@/pages/Contact";
+import About from "@/pages/About";
+import ServiceDetail from "@/pages/ServiceDetail";
 
 const queryClient = new QueryClient();
 
@@ -11,6 +14,9 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/contact" component={Contact} />
+      <Route path="/about" component={About} />
+      <Route path="/service/:serviceSlug" component={ServiceDetail} />
       <Route component={NotFound} />
     </Switch>
   );

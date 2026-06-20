@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Phone, MapPin, Menu, X, ChevronDown, Flame, Droplets, Fan, Shield, Wrench, Thermometer, Wind, Zap } from "lucide-react";
+import { Phone, MapPin, Menu, X, ChevronDown, Flame, Fan, Shield, Wrench, Thermometer, Zap } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function Navigation() {
@@ -22,22 +22,21 @@ export function Navigation() {
     {
       name: "Heating",
       items: [
-        { name: "Furnace Repair", desc: "Fast fixes when the heat goes out.", icon: Flame },
-        { name: "Installations", desc: "Energy-efficient systems for your home.", icon: Zap },
+        { name: "Furnace Repair", desc: "Fast fixes when the heat goes out.", icon: Flame, link: "/service/furnace-repair" },
+        { name: "Heat Pump Repair", desc: "Energy-efficient systems for your home.", icon: Zap, link: "/service/heat-pump-repair" },
       ]
     },
     {
       name: "Cooling",
       items: [
-        { name: "AC Repair", desc: "Emergency service to beat the heat.", icon: Fan },
-        { name: "New Systems", desc: "Modern cooling solutions installed right.", icon: Shield },
+        { name: "AC Repair", desc: "Emergency service to beat the heat.", icon: Fan, link: "/service/ac-repair" },
+        { name: "New Systems", desc: "Modern cooling solutions installed right.", icon: Shield, link: "/service/ac-repair" },
       ]
     },
     {
       name: "Commercial",
       items: [
-        { name: "Rooftop Units", desc: "Reliable climate control for business.", icon: Wrench },
-        { name: "Maintenance Plans", desc: "Keep operations running smoothly.", icon: Thermometer },
+        { name: "Commercial HVAC", desc: "Reliable climate control for business.", icon: Wrench, link: "/service/commercial-hvac" },
       ]
     }
   ];
@@ -93,7 +92,7 @@ export function Navigation() {
                     >
                       <div className="bg-white rounded-xl shadow-lg border border-[#E5E9EC] p-3 grid grid-cols-2 gap-2">
                         {category.items.map((item) => (
-                          <Link key={item.name} href="#" className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#DDF0FA] group transition-colors">
+                          <Link key={item.name} href={item.link} className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#DDF0FA] group transition-colors">
                             <div className="mt-0.5 text-[#2E9FE0]">
                               <item.icon className="w-5 h-5" />
                             </div>
@@ -109,13 +108,12 @@ export function Navigation() {
                 </AnimatePresence>
               </div>
             ))}
-            <Link href="#" className="text-[15px] text-[#42505C] hover:bg-[#DDF0FA] hover:text-[#1A2733] px-3 py-1.5 rounded-full transition-colors">Air Quality</Link>
-            <Link href="#" className="text-[15px] text-[#42505C] hover:bg-[#DDF0FA] hover:text-[#1A2733] px-3 py-1.5 rounded-full transition-colors">Service Areas</Link>
-            <Link href="#" className="text-[15px] text-[#42505C] hover:bg-[#DDF0FA] hover:text-[#1A2733] px-3 py-1.5 rounded-full transition-colors">About</Link>
+            <Link href="/service/air-quality" className="text-[15px] text-[#42505C] hover:bg-[#DDF0FA] hover:text-[#1A2733] px-3 py-1.5 rounded-full transition-colors">Air Quality</Link>
+            <Link href="/about" className="text-[15px] text-[#42505C] hover:bg-[#DDF0FA] hover:text-[#1A2733] px-3 py-1.5 rounded-full transition-colors">About</Link>
           </nav>
 
           <div className="hidden lg:block">
-            <Link href="#" className="bg-[#FF7A3D] text-white px-5 py-2.5 rounded-lg font-medium text-[15px] hover:bg-opacity-90 transition-colors">
+            <Link href="/contact" className="bg-[#FF7A3D] text-white px-5 py-2.5 rounded-lg font-medium text-[15px] hover:bg-opacity-90 transition-colors">
               Schedule Service
             </Link>
           </div>
@@ -161,16 +159,15 @@ export function Navigation() {
                       <div className="font-medium text-[#1A2733] mb-2">{category.name}</div>
                       <div className="space-y-2 pl-3 border-l-2 border-[#DDF0FA]">
                         {category.items.map(item => (
-                          <Link key={item.name} href="#" className="block text-[#5C6B77] py-1 text-[15px]" onClick={closeMenu}>
+                          <Link key={item.name} href={item.link} className="block text-[#5C6B77] py-1 text-[15px]" onClick={closeMenu}>
                             {item.name}
                           </Link>
                         ))}
                       </div>
                     </div>
                   ))}
-                  <Link href="#" className="block py-3 font-medium text-[#1A2733] border-b border-[#E5E9EC]" onClick={closeMenu}>Air Quality</Link>
-                  <Link href="#" className="block py-3 font-medium text-[#1A2733] border-b border-[#E5E9EC]" onClick={closeMenu}>Service Areas</Link>
-                  <Link href="#" className="block py-3 font-medium text-[#1A2733]" onClick={closeMenu}>About</Link>
+                  <Link href="/service/air-quality" className="block py-3 font-medium text-[#1A2733] border-b border-[#E5E9EC]" onClick={closeMenu}>Air Quality</Link>
+                  <Link href="/about" className="block py-3 font-medium text-[#1A2733]" onClick={closeMenu}>About</Link>
                 </div>
               </div>
             </motion.div>

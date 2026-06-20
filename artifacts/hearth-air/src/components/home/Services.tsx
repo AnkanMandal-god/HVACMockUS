@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowRight, Flame, Fan, Wind, Building2, Wrench, Thermometer, Droplets, Settings, ShieldAlert, Zap, Calendar, Search } from "lucide-react";
+import { ArrowRight, Flame, Fan, Wind, Building2, Wrench, Thermometer, Droplets, Settings, ShieldAlert, Zap, Calendar, Search, Banknote } from "lucide-react";
 import heatingImg from "@/assets/heating.png";
 import coolingImg from "@/assets/cooling.png";
 import aqImg from "@/assets/air-quality.png";
@@ -15,7 +15,7 @@ const primaryServices = [
     img: heatingImg,
     icon: Flame,
     color: "#FF7A3D",
-    link: "heating"
+    link: "/service/furnace-repair"
   },
   {
     title: "Cooling",
@@ -24,7 +24,7 @@ const primaryServices = [
     img: coolingImg,
     icon: Fan,
     color: "#2E9FE0",
-    link: "cooling"
+    link: "/service/ac-repair"
   },
   {
     title: "Air Quality",
@@ -33,7 +33,7 @@ const primaryServices = [
     img: aqImg,
     icon: Wind,
     color: "#185FA5",
-    link: "air-quality"
+    link: "/service/air-quality"
   },
   {
     title: "Commercial",
@@ -42,7 +42,7 @@ const primaryServices = [
     img: commercialImg,
     icon: Building2,
     color: "#5C6B77",
-    link: "commercial"
+    link: "/service/commercial-hvac"
   }
 ];
 
@@ -60,7 +60,6 @@ const secondaryServices = [
   { name: "Financing", icon: Banknote },
   { name: "Seasonal tune-ups", icon: Wrench },
 ];
-import { Banknote } from "lucide-react";
 
 export function Services() {
   return (
@@ -102,7 +101,7 @@ export function Services() {
                 <h3 className="text-[20px] font-bold text-[#1A2733] mb-2">{service.title}</h3>
                 <p className="text-[#5C6B77] text-[15px] mb-4 flex-1">{service.desc}</p>
                 <div className="text-[13px] text-[#A7B2BB] mb-5">{service.tags}</div>
-                <Link href={`#${service.link}`} className="inline-flex items-center gap-1.5 text-[#FF7A3D] font-medium text-[15px] group/link">
+                <Link href={service.link} className="inline-flex items-center gap-1.5 text-[#FF7A3D] font-medium text-[15px] group/link">
                   Explore {service.title.toLowerCase()}
                   <ArrowRight className="w-4 h-4 transform group-hover/link:translate-x-1 transition-transform" />
                 </Link>

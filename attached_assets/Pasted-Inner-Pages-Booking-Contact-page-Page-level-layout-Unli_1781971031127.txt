@@ -1,0 +1,176 @@
+Inner Pages:
+Booking / Contact page
+Page-level layout: Unlike the homepage, this page should NOT be a long scroll of sections. It's a task page — someone arrived here to do one specific thing (book, call, or ask a question), so the layout compresses into essentially one viewport of real content plus a short trust/FAQ tail beneath it. Two-column split for the main area, roughly 50/50 or 55/45, form to one side, context/trust to the other.
+________________________________________
+1. Page header (replaces the usual hero)
+No full hero treatment here — no angled photo, no big illustration moment. This page's job is utility, not persuasion (the persuasion already happened upstream), so the header should be small and direct. Small label above: Get in touch, sky blue, sentence case. Heading, ~32-36px (smaller than homepage hero, since this isn't trying to make an emotional first impression, just orient the visitor): "Let's get your comfort sorted." One muted subtext line beneath: "Book online in under a minute, or call us directly — a real person answers, day or night."
+Background: plain #FAFBFC, no color block, no photo. Padding above/below noticeably tighter than the homepage hero (~48-64px vs ~100-120px) — this page should feel like it gets to the point fast.
+________________________________________
+2. Main content — left column: the form
+This is the centerpiece of the entire page, so it earns the most design attention.
+Container: White card, rounded corners ~16px, hairline border #E5E9EC or a very soft diffuse shadow instead of a border — pick shadow if the page background and card are both near-white, since a hairline border can disappear into a near-white background and the card loses definition. Generous internal padding (~32-40px).
+Form structure, top to bottom:
+A short progress-free, single-screen form (NOT a multi-step wizard) — for a "my AC is broken" mindset, a multi-step form with a progress bar adds friction and feels like a chore. One screen, logically grouped fields, big "Submit" button at the end.
+Fields, grouped with subtle spacing between groups rather than one undifferentiated stack:
+Group 1 — who you are:
+•	First name / Last name (side by side, 2-column on desktop, stacked on mobile)
+•	Phone number (full width) — phone, not email, should be the primary required contact method; for HVAC, people expect a callback, not an email reply
+•	Email (full width, marked optional if you want to lower friction further)
+Group 2 — what's going on:
+•	Service needed — this should be a select/dropdown or a set of selectable pill-buttons (Heating, Cooling, Air Quality, Maintenance, Commercial, Not sure) rather than a free-text field. Pill-buttons are more inviting than a dropdown — they're tappable, visual, lower-effort than typing, and they let you route the lead behind the scenes without making the visitor feel like they're filling out a form.
+•	Urgency — a similar pill-button row: Emergency (today) / This week / Just exploring options. This single field does enormous work — it lets you visually and operationally prioritize emergency leads differently from someone just browsing, and emotionally it reassures an anxious visitor that "emergency" is a real, respected category, not something they have to awkwardly explain in a text box.
+•	Anything else? — a textarea, clearly marked optional, 3-4 rows max, placeholder text like "Tell us what's happening — we'll be ready when we call."
+Group 3 — when:
+•	Preferred contact time — simple pill row: Morning / Afternoon / Evening / Anytime — small detail, but it signals the business actually respects the visitor's time rather than just collecting a lead and calling whenever.
+Submit button: Full width, filled #FF7A3D, white text, larger than standard buttons (~16-17px, generous vertical padding ~16px) — this is the single most important click target on the entire website, it should feel substantial, not like a small afterthought button. Label: Request service rather than generic "Submit" — always label a submit button with the actual outcome, never the generic verb.
+Beneath the button, small reassurance text, ~13px, muted: "We typically respond within 15 minutes during business hours." — a specific, credible-sounding number does more trust-building work here than a vague "We'll be in touch soon."
+Pill-button styling (service needed, urgency, contact time):
+Unselected state: white/transparent background, 1.5px border #E5E9EC, ink text, rounded full pill shape. Selected state: background #DDF0FA (ice tint), border #2E9FE0, text shifts to the darker blue stop (#185FA5-equivalent) — never orange for selected-state here, since orange is reserved for the single final submit action; using it on intermediate selections would dilute the moment when it actually matters.
+Form field styling generally: Inputs should have generous height (~44-48px, comfortably tappable on mobile), rounded corners matching the card's radius logic (slightly smaller, ~8px), a light #F1EFE8-ish or near-white fill with a hairline border, shifting to a #2E9FE0 border + very subtle blue glow ring on focus — focus states matter a lot on a form page, make them unmistakable.
+Motion: Form fields don't need entrance animation (it's a task, not a story — by this point in the design system, restraint around motion has been the consistent choice, and a form is the place that benefits most from zero unnecessary motion). The ONE animation that matters here: on successful submit, the form content fades out and is replaced by a confirmation state (see below) rather than redirecting to a separate "thank you" page — keeps the visitor in context, doesn't lose the trust/contact info sitting in the right column.
+Confirmation state (after submit): Card content swaps to: a simple checkmark icon in #2E9FE0 or #FF7A3D, heading "Got it — we're on it.", body text confirming what happens next ("Someone from our team will call you at [phone number they entered] within 15 minutes."), and a secondary note for true emergencies: "Need us right now? Call (614) 555-0142 — don't wait on us to call you back." This last line matters more than it looks like it should: a form that says "we'll call you" without an emergency escape hatch is a real liability for someone whose furnace just died at 11pm.
+________________________________________
+3. Main content — right column: context and trust
+This column's job is to remove any remaining hesitation about using the form instead of just calling, and to give an immediate alternative for anyone who'd rather not fill out a form at all.
+Top block — direct contact card:
+Smaller white/tinted card (or no card, just well-organized type on the page background — test both, but a light #DDF0FA tinted card probably reads better here since it visually separates "alternative path" from "main task"). Contains: phone icon + large phone number (bigger text than anywhere else on this page besides the heading — (614) 555-0142, clickable tel: link), label beneath 24/7 emergency line — always answered. Beneath that, a secondary smaller line: email address, also clickable (mailto:).
+Middle block — what happens next (mini process):
+A simple 3-step vertical list, NOT a flashy animated stepper — small numbered circles (1, 2, 3) in sky blue, connected by a thin vertical line, each step a short bold label + one-line description:
+1.	You reach out — Fill out the form or call directly.
+2.	We confirm details — A real person calls to confirm the issue and timing, usually within 15 minutes.
+3.	We show up and fix it — On time, in uniform, with upfront pricing before any work starts.
+This section does quiet but real work: it answers the unspoken anxious question "what actually happens after I click submit," which a lot of HVAC sites (including both your reference sites) never address at all.
+Bottom block — small trust reinforcement:
+A condensed repeat of the homepage trust strip, but smaller and quieter — just 3 items this time, not 5 (this page already has plenty going on, don't re-run the full list): Licensed & insured · 4.9★ rated · Same-day availability. Plain text + small icons, no card wrapper, sitting quietly at the bottom of the column.
+________________________________________
+4. Below the fold — short FAQ tail
+A condensed version of the homepage FAQ accordion — only 3-4 questions, specifically the ones most relevant to someone who's already on the contact page and might still be hesitating: "Is there a fee just for someone to come look?", "How fast can someone get here?", "Do you offer financing?" Same accordion styling/behavior as the homepage version, for consistency, just a shorter list. Heading above it, small: "A few quick answers before you go."
+________________________________________
+Mobile layout
+The two-column split stacks: form first (it's the primary task, should never be pushed below secondary content on mobile), then the phone/contact card, then the 3-step process, then trust line, then FAQ tail. The phone number in the contact card should be even more prominent on mobile than desktop — for a lot of visitors on a phone, tapping to call is genuinely faster than filling out the form, and the design shouldn't fight that instinct.
+________________________________________
+Technical details
+•	Form should validate inline (on blur, not just on submit) — phone number format, required fields — with small, calm inline error text in #A32D2D-equivalent red, not aggressive red alert boxes
+•	Phone and email fields should use proper type="tel" and type="email" so mobile keyboards switch to the right layout automatically
+•	Pill-button groups should be implemented as actual radio/checkbox inputs under the hood (styled to look like pills) for accessibility and so the form works without JS as a baseline
+•	Submit should show a loading state (button text changes to "Sending..." with a small spinner, button briefly disabled) rather than appearing to do nothing for the 1-2 seconds a real network request takes
+What NOT to do
+•	Don't build this as a multi-step wizard with a progress bar — adds friction for a use case that wants speed
+•	Don't make every field required — required: name, phone, service type, urgency. Optional: email, message, contact time preference. Fewer required fields measurably increases form completion
+•	Don't redirect to a separate "/thank-you" page after submit — keeps the visitor anchored to the phone number and next-steps info that's still sitting right there in the layout
+•	Don't bury the phone number — even though this is "the booking page," a meaningful percentage of visitors will always prefer calling, and fighting that with a form-only design actively loses leads
+•	Don't use a generic "Submit" button label — always state the outcome
+Service detail pages (template — e.g. /heating/furnace-repair, reused across all 12+ services)
+This page has a different job than the booking page: it needs to inform AND convert, for someone who's mid-research, possibly comparing you against 2-3 other companies in another tab. It can be longer and more persuasive than the booking page, but every section still earns its place — no padding for padding's sake.
+________________________________________
+1. Breadcrumb + page header
+Small breadcrumb row above everything, ~13px, muted: Home / Heating / Furnace Repair — each segment a link except the current page. This matters more than it looks like it should: it's a quiet trust signal (organized site = organized business) and it's genuinely useful for SEO internal linking.
+Header layout: similar restraint to the booking page — not a full illustrated hero, but slightly more substantial since this page is doing persuasion work. Small label above heading: Heating services, sky blue. Heading, ~36-40px: "Furnace Repair in Ashford, OH" — yes, include the service + location directly in the H1, this is one of the highest-leverage local SEO moves on the entire site and costs nothing in design terms. Subtext beneath, muted: one sentence on the core promise — "Same-day diagnosis, upfront pricing, and repairs done right — so you're not stuck in the cold."
+Two CTAs side by side, same hierarchy as the homepage hero: filled orange "Schedule Repair" (note: button label changes per-service — "Schedule Repair" here, would be "Get a Free Estimate" on an installation page, "Schedule Service" generically elsewhere — specificity in button labels compounds across the site) + outline phone button.
+Right side or background accent: small angled-cut-corner photo, relevant to this specific service (a furnace, not a generic AC unit) — this is a place where reusing the exact same hero photo across all 12 service pages would quietly undercut credibility; each page needs its own accurate photo.
+________________________________________
+2. Quick-answer block (the "why am I here" section)
+Directly beneath the header, before any selling — a short, scannable block answering the most likely reason someone landed here. This is new compared to the homepage's structure, and it's important for service pages specifically because visitors arrive via Google search with a specific question already in mind, not just browsing.
+Layout: a light #DDF0FA tinted card, full width within the content column, icon + 2-3 short scannable lines:
+•	Common signs you need furnace repair: strange noises, weak airflow, rising energy bills, the furnace short-cycling or not turning on at all.
+•	Average response time: most repairs scheduled same-day or next-day.
+•	Typical cost range: "$150–$600 depending on the issue" (a real range, even approximate, builds far more trust than hiding pricing entirely — price-shy HVAC sites are a real pattern, and breaking from it is a differentiator).
+This block should feel like a fast, honest answer key, not a sales pitch — the persuasion comes after.
+________________________________________
+3. The problem → solution narrative
+Two-column section (alternate photo side per page — odd-numbered services photo-left, even-numbered photo-right, or simply alternate from whatever the previous section did, maintaining the same rhythm-through-alternation principle used on the homepage).
+Heading: "Is your furnace trying to tell you something?" Short paragraph (3-4 sentences) written specifically for this service — not generic filler, actual furnace-specific content (short-cycling, pilot light issues, strange smells, etc.). This is also where the page accrues real SEO value, so it shouldn't be thin — aim for genuine substance, 150-250 words, broken into short paragraphs rather than one dense block.
+Below the paragraph: a short list of specific symptoms as a clean checklist (small check icons in sky blue, not bullet dots) — Loud banging or rattling noises / Furnace won't stay on / Uneven heating room to room / Spike in your gas bill / Yellow instead of blue pilot light flame.
+________________________________________
+4. What's included (the actual service scope)
+This is the section both your original reference sites skipped almost entirely, and it's a real gap — visitors comparing quotes want to know exactly what they're paying for.
+Layout: simple numbered or icon-led list, NOT another bento grid (the homepage already used that pattern for the services overview; repeating the exact same visual pattern here would feel like the page ran out of ideas — variety in section structure, not just content, is part of what keeps a multi-page site feeling crafted).
+Heading: "What's included in a furnace repair visit"
+1.	Full diagnostic inspection — we check the whole system, not just the obvious symptom
+2.	Upfront written quote — approved by you before any work begins
+3.	Repair using quality parts — manufacturer-grade, not the cheapest available substitute
+4.	System test before we leave — we don't consider the job done until it's actually working
+5.	90-day workmanship guarantee — covered if something we fixed fails again
+Simple vertical layout, numbers in filled sky-blue circles, connected by a thin line (visually consistent with the "what happens next" stepper used on the booking page — reusing that exact pattern here is intentional, it's becoming a recognizable site-wide motif for "sequential process," which is a smart kind of repetition, distinct from the bad kind of repetition like reusing the same hero photo).
+________________________________________
+5. Pricing transparency block
+Heading: "Honest, upfront pricing — always" Short intro line, then either a simple price-range table (Diagnostic fee / Common repairs / Major repairs, each with an approximate range) OR, if exact numbers aren't appropriate for a portfolio piece, a clear statement of the pricing philosophy instead: flat-rate quoting, no hourly surprises, free estimate on replacements. Background: light tint card again (#DDF0FA), visually similar treatment to the quick-answer block near the top — these two "trust-the-numbers" moments should feel like they belong to the same family.
+________________________________________
+6. Related services (cross-sell, quietly)
+Small section, NOT another full bento grid — a simple horizontal row of 3-4 compact cards: Furnace Installation, Heat Pump Repair, Maintenance Plans, Indoor Air Quality. Heading above: "You might also need". This is where the page does quiet internal-linking/SEO work and gently surfaces the upsell (repair → maybe you actually need a replacement) without being pushy about it — small cards, icon + label only, no heavy description.
+________________________________________
+7. Mini testimonial (service-specific if possible)
+A single featured quote, ideally one specifically about furnace repair rather than a generic homepage review — "Specificity matching the page topic" is a small but real trust multiplier; a furnace repair page showing a quote about a great AC installation experience is a subtle mismatch that undercuts relevance. One card, same visual style as the homepage's featured testimonial card, but just one, not a full carousel — this page doesn't need to re-prove overall credibility (the homepage trust strip + testimonials already did that), it just needs one well-placed reinforcement.
+________________________________________
+8. FAQ (service-specific)
+Same accordion component as homepage/booking page, 4-5 questions specific to furnace repair: "Can a furnace be repaired or does it need replacing?", "How long does a typical repair take?", "Do you work on all furnace brands?", "Is there a fee if you can't fix it on the spot?" — this is one of the highest-value SEO sections on the entire page, since these are near-exact phrasings of real search queries.
+________________________________________
+9. Final CTA
+Reuse the homepage's final CTA section exactly (same dark #1A2733 band, same structure) but with service-specific copy: "Your furnace can't wait. Let's get it fixed." — consistency here is good, this section's whole job is to be an unmistakable, recognizable "okay, now act" moment, and visitors having seen it before (if they came from the homepage first) reinforces rather than bores.
+________________________________________
+Motion (page-wide)
+Same restrained logic as the homepage — sections fade up on scroll-into-view, single-unit (not heavily staggered) for most sections, the numbered "what's included" list can stagger gently item-by-item since there's only 5 items, not 12. No new motion patterns introduced on this page — by now the site's motion vocabulary should feel finished, inner pages should draw from it, not expand it.
+Technical details
+•	This entire page should be a reusable template/component structure where only specific fields change per service: service name, header photo, symptom list, scope-of-work list, pricing range, FAQ set, related-services links — build it as data-driven from day one, since you're committing to 12+ of these
+•	H1 should always follow the [Service] in [City], OH pattern for consistent local SEO structure across every page
+•	Each service page needs unique meta title/description — don't let template reuse become content duplication in the <head>
+What NOT to do
+•	Don't reuse the exact same body photo across all 12 service pages — breaks credibility fast if someone notices (and people do notice)
+•	Don't reuse the homepage's bento-grid pattern for "what's included" — repeating the same layout shape across different content types makes the page feel templated even when the content itself is unique
+•	Don't hide pricing entirely — a price range or clear pricing philosophy outperforms total silence on cost
+•	Don't write thin, generic 2-sentence "service description" content — this page carries real SEO weight and deserves genuine substance
+•	Don't skip the service-specific FAQ in favor of just linking to the homepage FAQ — the specific long-tail questions are exactly what ranks
+9:06 pm
+About / Our Story page
+This page has a different emotional job than every other page on the site: it's not optimizing for conversion speed, it's building the "family-owned, trustworthy" feeling the whole brand is built on. Someone reading this page is already past "do they offer this service" and into "do I trust these specific people in my house." Slower pacing, more narrative, more photography, is appropriate here in a way it wasn't anywhere else.
+________________________________________
+1. Page header
+Smaller than the homepage hero but more personal than the service-page header. Small label: Our story, sky blue. Heading, ~36-40px: "Eighteen years of keeping Ashford comfortable." Subtext, muted, slightly longer than other pages' subtext (1-2 sentences instead of one) since this page's whole register is more conversational: "What started as one guy with a van and a toolbox is now a team of 14 — but the way we treat your home hasn't changed."
+No CTA buttons in this header — unusual for the site, deliberate. This page opens with story, not a sales ask; the CTA will earn its place further down once trust has been built, not before.
+Background: plain #FAFBFC. No photo in the header itself — save the first real photo moment for the section right below, where it can do more work alongside the founding story.
+________________________________________
+2. The founding story
+Two-column, photo left (angled-cut-corner, same signature frame, but here it should be something more personal than the homepage's action-shot — ideally an older/archival-feeling photo, or a portrait of the founder, something that signals "real history" rather than "stock present-day contractor").
+Heading: "It started with a broken furnace and a promise." Real narrative copy, written in first person if plausible ("In 2008, I was a technician at a big national chain, and I hated watching homeowners get upsold on repairs they didn't need...") — 200-300 words, genuinely told as a story with a beginning, a turning point, and where it led, not a corporate "About Us" paragraph restating the homepage's differentiators in slightly different words.
+This is the one page on the site where longer-form, slower paragraph writing is appropriate — everywhere else has been built around scanning and fast decisions; here, someone willing to read 300 words about your founding story is signaling real interest, and rewarding that with depth (not bullet points) is the right call.
+________________________________________
+3. Values, shown through specifics not labels
+The homepage's "why choose us" section already covered concrete differentiators (pricing, guarantees, scheduling). This page shouldn't repeat that list — instead, it should go one level deeper into why those policies exist, told as small values-in-action moments rather than another icon-and-label grid.
+Layout: 3 stacked story-blocks, alternating photo side, NOT a grid — grids feel transactional, and this section wants to feel reflective.
+Each block: small photo (could be candid team photos, a truck, a workspace detail), a short value-statement heading (~22-24px), and 2-3 sentences of specific, slightly anecdotal copy:
+•	"We don't upsell. Ever." — "Years ago, a technician I trained almost talked a customer into a full system replacement for what turned out to be a $40 part. We let him go that week. It's the one rule that's never bent."
+•	"Your home, treated like ours." — "Shoe covers, drop cloths, cleanup before we leave — every time, no exceptions. We've all been the homeowner waiting at the door, wondering if a stranger's about to track mud through the kitchen."
+•	"Real people answer the phone." — "No call centers, no scripts. If you call at 2am because your furnace died in January, you're talking to someone who can actually do something about it."
+This pattern — specific anecdote over generic claim — is the single biggest lever on this page for making "trustworthy" actually land rather than just being asserted.
+________________________________________
+4. Meet the team
+Heading: "The people who'll actually show up at your door." Subtext: "Every technician is background-checked, licensed, and someone we'd trust in our own home."
+Layout: grid of team member cards — but resist making this a sterile corporate-headshot grid. 3-4 columns desktop, each card: photo (square or angled-cut-corner small version, consistent crop across all), name, role (Lead Technician, Owner & Founder, Office Manager), and one short personal line that's NOT a job description — something humanizing: "Ohio native, dad of three, fixes furnaces faster than he admits." This single human detail per person does more trust-building than a polished bio paragraph would, and it's much more in keeping with "warm & approachable" than a stiff corporate team grid.
+Hover interaction: very subtle — photo brightness lifts slightly, that's it. This section shouldn't feel gimmicky.
+________________________________________
+5. Milestones / timeline (optional but strong for an 18-year business)
+A simple horizontal (desktop) or vertical (mobile) timeline — NOT an elaborate animated scrollytelling piece, just a clean, restrained line with 4-5 markers:
+2008 — Founded with one van and one technician
+2013 — Expanded to commercial HVAC service
+2017 — Opened a second service vehicle, grew to a 6-person team
+2022 — Crossed 500 five-star reviews
+2026 — Serving Ashford and 12 surrounding communities
+Small dot markers on a thin horizontal line in sky blue, year + short label beneath each. This kind of section does real "established, not fly-by-night" work for an HVAC business specifically — longevity is a meaningful trust signal in a trade where fly-by-night contractors are a real, known risk in the customer's mind.
+________________________________________
+6. Community / local commitment (optional, strong for "warm" positioning)
+Small section, single photo + short paragraph: local sponsorships, donating a furnace replacement to a family in need annually, supporting a local youth sports team, whatever fits the fictional brand. This is a genuinely underused section in the HVAC category — both your reference sites had zero "we're part of this community beyond just doing business here" content, and it's exactly the kind of thing that separates "warm & trustworthy" from merely "competent."
+________________________________________
+7. Closing CTA
+Same final-CTA component reused from the homepage/service pages, but copy adjusted to match this page's more personal tone: "Ready to meet the team in person?" rather than the more urgent "your comfort can't wait" framing used elsewhere — this page's visitor isn't in crisis mode, they're doing trust diligence, so the CTA tone should match that calmer state rather than injecting urgency that doesn't fit the moment.
+________________________________________
+Motion (page-wide)
+Slightly more generous than other pages — story-block photos can fade in with a touch more delay/breathing room between them as the visitor scrolls, since this page is meant to be read more slowly. Timeline markers can pop in sequentially as they scroll into view, small stagger, since there are only 4-5 of them. Otherwise, same vocabulary as the rest of the site — fade-up on scroll, no new tricks introduced.
+Technical details
+•	Team member photos should be real (or realistically-styled placeholder) photography, not illustration or stock-generic headshots — this is the section where authenticity matters most on the entire site
+•	If built as a real client site, this page should be flagged as needing the most client input/content (real history, real team) — it can't be filled with placeholder-quality copy the way a service page sometimes can lean on template structure
+What NOT to do
+•	Don't reuse the homepage's "why choose us" icon-and-label list here — covered that ground already, this page needs to go deeper, not repeat
+•	Don't make the team grid feel like a corporate directory — skip formal job-title-only bios, include one human detail per person
+•	Don't open this page with a CTA button — let the story do its job first
+•	Don't write the founding story in generic third-person corporate voice ("Founded in 2008, Hearth & Air Co. has been committed to excellence...") — first-person, specific, slightly imperfect language is what makes a founding story actually readable
+•	Don't skip the timeline if the business has real history to show — longevity is one of the strongest trust signals available in this industry specifically

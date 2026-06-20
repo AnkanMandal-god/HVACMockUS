@@ -36,3 +36,57 @@ id = "z3Dq0QVYxEHHbtuRnCcVi"
 uri = "file://artifacts/hearth-air/src/assets/team.png"
 type = "image"
 title = "HVAC technician team"
+
+[[generated]]
+id = "KX1fszh9-eaFZxUZYRKwc"
+uri = "file://artifacts/hearth-air/src/assets/founder-portrait.png"
+type = "image"
+title = "Founder portrait"
+
+[[generated]]
+id = "UHKexA5p3yofLPnPhnJE0"
+uri = "file://artifacts/hearth-air/src/assets/values-upsell.png"
+type = "image"
+title = "Values upsell"
+
+[[generated]]
+id = "A8PykToGTRIVMD8vbiWqw"
+uri = "file://artifacts/hearth-air/src/assets/values-respect.png"
+type = "image"
+title = "Values respect"
+
+[[generated]]
+id = "m1P560n4WIGibtFS_mRni"
+uri = "file://artifacts/hearth-air/src/assets/values-phone.png"
+type = "image"
+title = "Values phone"
+
+[[generated]]
+id = "umpEly5-L__YSoHGBYa_m"
+uri = "file://artifacts/hearth-air/src/assets/community.png"
+type = "image"
+title = "Community event"
+
+[[generated]]
+id = "Oox06geTpVKhtkUvqNZvG"
+uri = "file://artifacts/hearth-air/src/assets/service-furnace.png"
+type = "image"
+title = "Furnace repair"
+
+[[generated]]
+id = "flGXNnsQ81P5atPhvrvSI"
+uri = "file://artifacts/hearth-air/src/assets/service-ac.png"
+type = "image"
+title = "AC repair"
+
+[[generated]]
+id = "UiIEhXAFI-K9SK8WrcXqj"
+uri = "file://artifacts/hearth-air/src/assets/service-air-quality.png"
+type = "image"
+title = "Air quality"
+
+[[generated]]
+id = "rsOfnsRV0jIqfZOvKjQ4J"
+uri = "file://artifacts/hearth-air/src/assets/service-commercial.png"
+type = "image"
+title = "Commercial HVAC"
