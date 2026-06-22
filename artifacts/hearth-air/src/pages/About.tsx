@@ -14,44 +14,56 @@ const valuesBlocks = [
     body: "Years ago, a technician I trained almost talked a customer into a full system replacement for what turned out to be a $40 part. We let him go that week. It's the one rule that's never bent — if you don't need it, we're not going to sell it to you.",
     img: valuesUpsell,
     imgClip: "polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%)",
-    imgShadowColor: "#2E9FE0",
     imgRight: true,
-    bg: "#DDF0FA",
     titleColor: "#FF7A3D",
     accent: "#2E9FE0",
+    dotColor: "rgba(46,159,224,0.18)",
   },
   {
     title: "Your home, treated like ours.",
     body: "Shoe covers, drop cloths, cleanup before we leave — every time, no exceptions. We've all been the homeowner waiting at the door, wondering if a stranger's about to track mud through the kitchen. We remember that feeling, and we act accordingly.",
     img: valuesRespect,
     imgClip: "polygon(15% 0, 100% 0, 100% 100%, 0 100%, 0 15%)",
-    imgShadowColor: "#FF7A3D",
     imgRight: false,
-    bg: "#FEE8D6",
     titleColor: "#2E9FE0",
     accent: "#FF7A3D",
+    dotColor: "rgba(255,122,61,0.16)",
   },
   {
     title: "Real people answer the phone.",
     body: "No call centers, no scripts, no phone trees. If you call at 2am because your furnace died in January, you're talking to someone who can actually dispatch a technician and do something about it — not someone reading from a flow chart.",
     img: valuesPhone,
     imgClip: "polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%)",
-    imgShadowColor: "#2E9FE0",
     imgRight: true,
-    bg: "#DDF0FA",
     titleColor: "#FF7A3D",
     accent: "#2E9FE0",
+    dotColor: "rgba(46,159,224,0.18)",
   },
 ];
 
+/** Thick gradient divider between major sections */
+function SectionDivider({ accentLeft = "#2E9FE0", accentRight = "#FF7A3D" }: { accentLeft?: string; accentRight?: string }) {
+  return (
+    <div className="relative flex items-center w-full" style={{ height: "6px" }}>
+      <div
+        className="w-full h-full"
+        style={{
+          background: `linear-gradient(90deg, transparent 0%, ${accentLeft} 20%, ${accentRight} 80%, transparent 100%)`,
+          opacity: 0.55,
+        }}
+      />
+    </div>
+  );
+}
+
 export default function About() {
   return (
-    <div className="min-h-screen bg-background font-sans text-foreground">
+    <div className="min-h-screen bg-white font-sans text-foreground">
       <Navigation />
-      
+
       <main className="pb-0">
         {/* Header */}
-        <div className="bg-[#FAFBFC] pt-16 pb-14 sm:pt-20 sm:pb-18 text-center px-4 border-b border-[#E5E9EC]">
+        <div className="bg-[#FAFBFC] pt-16 pb-14 sm:pt-20 sm:pb-18 text-center px-4 border-b-4 border-[#E5E9EC]">
           <div className="text-[#2E9FE0] font-bold text-[13px] uppercase tracking-wider mb-3">Our story</div>
           <h1 className="text-4xl sm:text-[46px] font-bold text-[#1A2733] mb-4 tracking-tight max-w-2xl mx-auto leading-tight">
             Eighteen years of keeping Ashford comfortable.
@@ -68,14 +80,18 @@ export default function About() {
         <div className="py-20 md:py-28 max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col md:flex-row gap-12 lg:gap-20 items-center">
             <div className="w-full md:w-1/2 relative">
-              <div className="absolute top-4 -left-4 w-full h-full bg-[#FF7A3D] rounded-2xl transform rotate-2 z-0 opacity-20"></div>
-              <div className="relative z-10 rounded-2xl overflow-hidden shadow-xl aspect-[4/5]" style={{ clipPath: "polygon(0 0, 100% 0, 100% 90%, 90% 100%, 0 100%)" }}>
+              <div className="absolute top-4 -left-4 w-full h-full bg-[#FF7A3D] rounded-2xl transform rotate-2 z-0 opacity-20" />
+              <div
+                className="relative z-10 rounded-2xl overflow-hidden shadow-xl aspect-[4/5]"
+                style={{ clipPath: "polygon(0 0, 100% 0, 100% 90%, 90% 100%, 0 100%)" }}
+              >
                 <img src={founderPortrait} alt="Dale Whitman, Founder" className="w-full h-full object-cover" />
               </div>
             </div>
-            
             <div className="w-full md:w-1/2 space-y-5">
-              <h2 className="text-[32px] sm:text-[36px] font-bold text-[#2E9FE0] leading-tight">It started with a broken furnace and a promise.</h2>
+              <h2 className="text-[32px] sm:text-[36px] font-bold text-[#2E9FE0] leading-tight">
+                It started with a broken furnace and a promise.
+              </h2>
               <p className="text-[#42505C] text-[17px] leading-relaxed">
                 In 2008, I was a technician at a large regional chain, watching homeowners get talked into repairs they didn't need. A widow on the east side of Ashford got a $3,400 quote for a "failed heat exchanger" that turned out to be a dirty flame sensor — a $12 part and twenty minutes of my time. I couldn't do it anymore.
               </p>
@@ -89,11 +105,28 @@ export default function About() {
           </div>
         </div>
 
-        {/* Values Blocks — alternating colored backgrounds */}
-        <div>
-          {valuesBlocks.map((block, i) => (
-            <div key={i} style={{ background: block.bg }} className="py-20 md:py-24 border-y border-black/5">
-              <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <SectionDivider accentLeft="#2E9FE0" accentRight="#FF7A3D" />
+
+        {/* Values Blocks — white bg with dot pattern */}
+        {valuesBlocks.map((block, i) => (
+          <React.Fragment key={i}>
+            <div
+              className="relative py-20 md:py-24 overflow-hidden"
+              style={{
+                background: "#fff",
+                backgroundImage: `radial-gradient(circle, ${block.dotColor} 1.5px, transparent 1.5px)`,
+                backgroundSize: "28px 28px",
+              }}
+            >
+              {/* Fade the dots out at edges */}
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background: "radial-gradient(ellipse 70% 60% at 50% 50%, transparent 40%, white 100%)",
+                }}
+              />
+
+              <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
                 <motion.div
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -104,7 +137,7 @@ export default function About() {
                   {/* Image */}
                   <div className="w-full sm:w-2/5 relative">
                     <div
-                      className="absolute top-3 w-full h-full rounded-xl z-0 opacity-25"
+                      className="absolute w-full h-full rounded-xl z-0 opacity-20"
                       style={{
                         background: block.accent,
                         [block.imgRight ? "right" : "left"]: "-12px",
@@ -138,14 +171,22 @@ export default function About() {
                 </motion.div>
               </div>
             </div>
-          ))}
-        </div>
 
-        {/* Team Grid — blue bg */}
-        <div style={{ background: "#EBF6FD" }} className="py-24 border-b border-[#2E9FE0]/15">
+            {/* Thick divider between values blocks (and after last one) */}
+            <SectionDivider
+              accentLeft={i % 2 === 0 ? "#FF7A3D" : "#2E9FE0"}
+              accentRight={i % 2 === 0 ? "#2E9FE0" : "#FF7A3D"}
+            />
+          </React.Fragment>
+        ))}
+
+        {/* Team Grid */}
+        <div className="bg-white py-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="text-center mb-12">
-              <h2 className="text-[32px] sm:text-[36px] font-bold text-[#1A2733] mb-3">The people who'll actually show up at your door.</h2>
+              <h2 className="text-[32px] sm:text-[36px] font-bold text-[#1A2733] mb-3">
+                The people who'll actually show up at your door.
+              </h2>
               <p className="text-[#42505C] font-medium text-[17px] max-w-2xl mx-auto">
                 Every technician is background-checked, licensed, and someone we'd trust in our own home. No contractors, no day-laborers — just our team.
               </p>
@@ -158,7 +199,7 @@ export default function About() {
                 { name: "Marcus Webb", role: "Service Manager", detail: "Former Navy mechanic. Nothing rattles him, including rattling ductwork.", init: "MW", color: "#FF7A3D" },
                 { name: "Priya Okafor", role: "Office Manager", detail: "The one who actually keeps everything running. Dale just won't admit it.", init: "PO", color: "#2E9FE0" }
               ].map((member, i) => (
-                <div key={i} className="bg-white rounded-2xl p-7 shadow-sm border border-[#2E9FE0]/15 hover:shadow-md transition-shadow">
+                <div key={i} className="bg-[#FAFBFC] rounded-2xl p-7 shadow-sm border border-[#E5E9EC] hover:shadow-md transition-shadow">
                   <div
                     className="w-14 h-14 rounded-full flex items-center justify-center font-bold text-[18px] mb-5 text-white"
                     style={{ background: member.color }}
@@ -174,15 +215,19 @@ export default function About() {
           </div>
         </div>
 
+        <SectionDivider accentLeft="#2E9FE0" accentRight="#FF7A3D" />
+
         {/* Timeline */}
         <div className="bg-[#1A2733] py-24 text-white">
           <div className="max-w-5xl mx-auto px-4 sm:px-6">
             <h2 className="text-[32px] font-bold mb-4 text-center">A few milestones along the way.</h2>
-            <p className="text-center text-white/70 font-medium text-[16px] mb-14 max-w-xl mx-auto">From one van in a garage to Ashford's most trusted HVAC team.</p>
-            
+            <p className="text-center text-white/70 font-medium text-[16px] mb-14 max-w-xl mx-auto">
+              From one van in a garage to Ashford's most trusted HVAC team.
+            </p>
+
             <div className="relative">
-              <div className="hidden md:block absolute top-[11px] left-0 w-full h-[2px] bg-[#2E9FE0]/30"></div>
-              <div className="md:hidden absolute top-0 left-[11px] w-[2px] h-full bg-[#2E9FE0]/30"></div>
+              <div className="hidden md:block absolute top-[11px] left-0 w-full h-[2px] bg-[#2E9FE0]/30" />
+              <div className="md:hidden absolute top-0 left-[11px] w-[2px] h-full bg-[#2E9FE0]/30" />
 
               <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-4 relative">
                 {[
@@ -192,15 +237,15 @@ export default function About() {
                   { year: "2022", text: "Crossed 500 five-star reviews" },
                   { year: "2026", text: "Serving Ashford and 12 surrounding communities" }
                 ].map((item, i) => (
-                  <motion.div 
-                    key={i} 
+                  <motion.div
+                    key={i}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-50px" }}
                     transition={{ delay: i * 0.1, duration: 0.4 }}
                     className="relative pl-10 md:pl-0 md:text-center"
                   >
-                    <div className="absolute left-0 top-0 md:left-1/2 md:-translate-x-1/2 w-6 h-6 rounded-full bg-[#1A2733] border-4 border-[#2E9FE0] z-10"></div>
+                    <div className="absolute left-0 top-0 md:left-1/2 md:-translate-x-1/2 w-6 h-6 rounded-full bg-[#1A2733] border-4 border-[#2E9FE0] z-10" />
                     <div className="md:pt-10">
                       <div className="font-bold text-[18px] mb-2">{item.year}</div>
                       <div className="text-white/70 text-[14px] leading-snug">{item.text}</div>
@@ -211,6 +256,8 @@ export default function About() {
             </div>
           </div>
         </div>
+
+        <SectionDivider accentLeft="#FF7A3D" accentRight="#2E9FE0" />
 
         {/* Community */}
         <div className="py-24 max-w-6xl mx-auto px-4 sm:px-6">
@@ -231,9 +278,9 @@ export default function About() {
           </div>
         </div>
 
-        <FinalCTASection 
-          heading="Ready to meet the team in person?" 
-          subtext="No pressure. Just an honest look at what your home needs." 
+        <FinalCTASection
+          heading="Ready to meet the team in person?"
+          subtext="No pressure. Just an honest look at what your home needs."
         />
       </main>
 
