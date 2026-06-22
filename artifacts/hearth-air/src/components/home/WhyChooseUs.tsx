@@ -37,9 +37,36 @@ export function WhyChooseUs() {
     <section
       className="py-20 md:py-28 overflow-hidden relative"
       style={{
-        background: "linear-gradient(135deg, rgba(46,159,224,0.07) 0%, rgba(255,122,61,0.05) 100%), #FAFBFC",
+        background: "#FAFBFC",
       }}
     >
+      {/* Bold diagonal gradient */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: `linear-gradient(135deg,
+            rgba(46,159,224,0.32) 0%,
+            rgba(46,159,224,0.14) 30%,
+            transparent 55%,
+            rgba(255,122,61,0.12) 72%,
+            rgba(255,122,61,0.26) 100%
+          )`,
+        }}
+      />
+      {/* Blue radial blob — top-left corner */}
+      <div
+        className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, rgba(46,159,224,0.22) 0%, transparent 68%)",
+        }}
+      />
+      {/* Orange radial blob — bottom-right corner */}
+      <div
+        className="absolute -bottom-20 -right-20 w-[380px] h-[380px] rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, rgba(255,122,61,0.18) 0%, transparent 68%)",
+        }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
 

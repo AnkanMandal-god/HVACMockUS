@@ -21,11 +21,11 @@ export function Hero() {
         style={{
           background: `
             linear-gradient(135deg,
-              rgba(46,159,224,0.18) 0%,
-              rgba(46,159,224,0.08) 30%,
-              transparent 55%,
-              rgba(255,122,61,0.07) 75%,
-              rgba(255,122,61,0.14) 100%
+              rgba(46,159,224,0.38) 0%,
+              rgba(46,159,224,0.18) 28%,
+              transparent 52%,
+              rgba(255,122,61,0.15) 72%,
+              rgba(255,122,61,0.30) 100%
             )
           `,
         }}
@@ -33,17 +33,17 @@ export function Hero() {
 
       {/* Large soft blue blob — top-left */}
       <div
-        className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full pointer-events-none"
+        className="absolute -top-32 -left-32 w-[560px] h-[560px] rounded-full pointer-events-none"
         style={{
-          background: "radial-gradient(circle, rgba(46,159,224,0.12) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(46,159,224,0.28) 0%, rgba(46,159,224,0.10) 45%, transparent 70%)",
         }}
       />
 
       {/* Large soft orange blob — bottom-right */}
       <div
-        className="absolute -bottom-24 -right-24 w-[420px] h-[420px] rounded-full pointer-events-none"
+        className="absolute -bottom-24 -right-24 w-[480px] h-[480px] rounded-full pointer-events-none"
         style={{
-          background: "radial-gradient(circle, rgba(255,122,61,0.10) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(255,122,61,0.22) 0%, rgba(255,122,61,0.08) 45%, transparent 70%)",
         }}
       />
 
@@ -59,7 +59,7 @@ export function Hero() {
             right: "-5%",
             width: "55%",
             height: "140%",
-            background: "linear-gradient(135deg, rgba(46,159,224,0.055) 0%, rgba(221,240,250,0.18) 50%, transparent 100%)",
+            background: "linear-gradient(135deg, rgba(46,159,224,0.14) 0%, rgba(221,240,250,0.32) 50%, transparent 100%)",
             transform: "rotate(-8deg)",
             transformOrigin: "top right",
             borderRadius: "60px",
