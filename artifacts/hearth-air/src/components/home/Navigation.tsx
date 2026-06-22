@@ -11,9 +11,7 @@ export function Navigation() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -61,9 +59,9 @@ export function Navigation() {
         </div>
       </div>
 
-      {/* Main Nav */}
+      {/* Main Nav — sticky so it stays visible on scroll */}
       <header
-        className={`transition-shadow duration-300 sticky top-0 ${scrolled ? "shadow-md" : ""}`}
+        className={`transition-shadow duration-300 sticky top-0 z-50 ${scrolled ? "shadow-lg" : ""}`}
         style={{ background: DEEP_BLUE }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[64px] md:h-[76px] flex items-center justify-between">
@@ -71,10 +69,10 @@ export function Navigation() {
             <div className="text-[#FF7A3D]">
               <Flame className="w-6 h-6 fill-current" />
             </div>
-            <span className="text-white text-lg md:text-[20px] font-medium tracking-tight">Hearth & Air Co.</span>
+            <span className="text-white text-lg md:text-[20px] font-bold tracking-tight">Hearth & Air Co.</span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-6">
             {services.map((category) => (
               <div
                 key={category.name}
@@ -82,10 +80,7 @@ export function Navigation() {
                 onMouseEnter={() => setActiveDropdown(category.name)}
                 onMouseLeave={() => setActiveDropdown(null)}
               >
-                <button
-                  className="nav-link flex items-center gap-1 text-[15px] text-white/90 px-3 py-1.5 rounded-full transition-all duration-200"
-                  style={{ position: "relative" }}
-                >
+                <button className="nav-link flex items-center gap-1 text-[15px] font-semibold text-white px-3 py-1.5 rounded-full transition-all duration-200">
                   {category.name}
                   <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeDropdown === category.name ? 'rotate-180' : ''}`} />
                 </button>
@@ -105,7 +100,7 @@ export function Navigation() {
                               <item.icon className="w-5 h-5" />
                             </div>
                             <div>
-                              <div className="text-[#1A2733] font-medium text-[15px]">{item.name}</div>
+                              <div className="text-[#1A2733] font-semibold text-[15px]">{item.name}</div>
                               <div className="text-[#5C6B77] text-[13px] leading-tight mt-1">{item.desc}</div>
                             </div>
                           </Link>
@@ -116,12 +111,12 @@ export function Navigation() {
                 </AnimatePresence>
               </div>
             ))}
-            <Link href="/service/air-quality" className="nav-link text-[15px] text-white/90 px-3 py-1.5 rounded-full transition-all duration-200">Air Quality</Link>
-            <Link href="/about" className="nav-link text-[15px] text-white/90 px-3 py-1.5 rounded-full transition-all duration-200">About</Link>
+            <Link href="/service/air-quality" className="nav-link text-[15px] font-semibold text-white px-3 py-1.5 rounded-full transition-all duration-200">Air Quality</Link>
+            <Link href="/about" className="nav-link text-[15px] font-semibold text-white px-3 py-1.5 rounded-full transition-all duration-200">About</Link>
           </nav>
 
           <div className="hidden lg:block">
-            <Link href="/contact" className="bg-[#FF7A3D] text-white px-5 py-2.5 rounded-lg font-medium text-[15px] hover:bg-opacity-90 transition-colors">
+            <Link href="/contact" className="bg-[#FF7A3D] text-white px-6 py-2.5 rounded-lg font-bold text-[16px] hover:bg-opacity-90 transition-colors shadow-md border-2 border-[#FF7A3D]/0 hover:border-white/20">
               Schedule Service
             </Link>
           </div>
@@ -178,31 +173,31 @@ export function Navigation() {
               className="fixed inset-y-0 right-0 w-full max-w-sm bg-white shadow-2xl z-[70] lg:hidden flex flex-col"
             >
               <div className="p-4 border-b border-[#E5E9EC] flex items-center justify-between">
-                <span className="font-semibold text-lg text-[#1A2733]">Menu</span>
+                <span className="font-bold text-lg text-[#1A2733]">Menu</span>
                 <button onClick={closeMenu} className="p-2 -mr-2 text-[#5C6B77]">
                   <X className="w-5 h-5" />
                 </button>
               </div>
               <div className="p-4">
-                <a href="tel:6145550142" className="flex items-center justify-center gap-2 w-full bg-[#FF7A3D] text-white py-3 rounded-lg font-medium mb-6">
+                <a href="tel:6145550142" className="flex items-center justify-center gap-2 w-full bg-[#FF7A3D] text-white py-3 rounded-lg font-bold mb-6">
                   <Phone className="w-4 h-4" />
                   Call (614) 555-0142
                 </a>
                 <div className="space-y-1">
                   {services.map(category => (
                     <div key={category.name} className="py-2 border-b border-[#E5E9EC] last:border-0">
-                      <div className="font-medium text-[#1A2733] mb-2">{category.name}</div>
+                      <div className="font-bold text-[#1A2733] mb-2">{category.name}</div>
                       <div className="space-y-2 pl-3 border-l-2 border-[#DDF0FA]">
                         {category.items.map(item => (
-                          <Link key={item.name} href={item.link} className="block text-[#5C6B77] py-1 text-[15px]" onClick={closeMenu}>
+                          <Link key={item.name} href={item.link} className="block text-[#42505C] py-1 text-[15px] font-medium" onClick={closeMenu}>
                             {item.name}
                           </Link>
                         ))}
                       </div>
                     </div>
                   ))}
-                  <Link href="/service/air-quality" className="block py-3 font-medium text-[#1A2733] border-b border-[#E5E9EC]" onClick={closeMenu}>Air Quality</Link>
-                  <Link href="/about" className="block py-3 font-medium text-[#1A2733]" onClick={closeMenu}>About</Link>
+                  <Link href="/service/air-quality" className="block py-3 font-bold text-[#1A2733] border-b border-[#E5E9EC]" onClick={closeMenu}>Air Quality</Link>
+                  <Link href="/about" className="block py-3 font-bold text-[#1A2733]" onClick={closeMenu}>About</Link>
                 </div>
               </div>
             </motion.div>

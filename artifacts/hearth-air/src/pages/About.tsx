@@ -15,13 +15,16 @@ export default function About() {
       
       <main className="pb-0">
         {/* Header */}
-        <div className="bg-[#FAFBFC] pt-16 pb-12 sm:pt-20 sm:pb-16 text-center px-4">
-          <div className="text-[#2E9FE0] font-semibold text-[13px] uppercase tracking-wider mb-3">Our story</div>
-          <h1 className="text-4xl sm:text-[42px] font-semibold text-[#1A2733] mb-5 tracking-tight max-w-2xl mx-auto leading-tight">
+        <div className="bg-[#FAFBFC] pt-16 pb-14 sm:pt-20 sm:pb-18 text-center px-4 border-b border-[#E5E9EC]">
+          <div className="text-[#2E9FE0] font-bold text-[13px] uppercase tracking-wider mb-3">Our story</div>
+          <h1 className="text-4xl sm:text-[44px] font-bold text-[#1A2733] mb-4 tracking-tight max-w-2xl mx-auto leading-tight">
             Eighteen years of keeping Ashford comfortable.
           </h1>
-          <p className="text-[#5C6B77] text-[18px] max-w-2xl mx-auto leading-relaxed">
-            What started as one guy with a van and a toolbox is now a team of 14 — but the way we treat your home hasn't changed.
+          <p className="text-[#FF7A3D] font-semibold text-[18px] mb-3 max-w-xl mx-auto">
+            Family-owned, local, and built on the belief that honesty is the best business plan.
+          </p>
+          <p className="text-[#42505C] text-[17px] max-w-2xl mx-auto leading-relaxed">
+            What started as one guy with a van and a toolbox is now a team of 14 — but the way we treat your home hasn't changed. We're not a franchise. We're your neighbors.
           </p>
         </div>
 
@@ -35,15 +38,15 @@ export default function About() {
               </div>
             </div>
             
-            <div className="w-full md:w-1/2 space-y-6">
-              <h2 className="text-3xl font-semibold text-[#1A2733] mb-6">It started with a broken furnace and a promise.</h2>
-              <p className="text-[#5C6B77] text-[16px] leading-relaxed">
+            <div className="w-full md:w-1/2 space-y-5">
+              <h2 className="text-3xl font-bold text-[#2E9FE0]">It started with a broken furnace and a promise.</h2>
+              <p className="text-[#42505C] text-[16px] leading-relaxed">
                 In 2008, I was a technician at a large regional chain, watching homeowners get talked into repairs they didn't need. A widow on the east side of Ashford got a $3,400 quote for a "failed heat exchanger" that turned out to be a dirty flame sensor — a $12 part and twenty minutes of my time. I couldn't do it anymore.
               </p>
-              <p className="text-[#5C6B77] text-[16px] leading-relaxed">
+              <p className="text-[#42505C] text-[16px] leading-relaxed">
                 I started Hearth & Air Co. out of my garage with one truck, one set of tools, and a simple rule: I'll tell you what's actually wrong, and I'll fix only what actually needs fixing. Word spread faster than I expected.
               </p>
-              <p className="text-[#5C6B77] text-[16px] leading-relaxed">
+              <p className="text-[#42505C] text-[16px] leading-relaxed">
                 Fourteen years later, we're a team of 14 technicians serving Ashford and a dozen surrounding communities. The rule hasn't changed. Neither has the phone number.
               </p>
             </div>
@@ -54,43 +57,40 @@ export default function About() {
         <div className="bg-[#FAFBFC] py-24 border-y border-[#E5E9EC]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-24">
             
-            {/* Block 1 */}
             <div className="flex flex-col sm:flex-row-reverse gap-8 sm:gap-16 items-center">
               <div className="w-full sm:w-2/5 relative">
                 <div className="absolute top-3 -right-3 w-full h-full bg-[#2E9FE0] rounded-xl z-0 opacity-20"></div>
                 <img src={valuesUpsell} alt="Honest service" className="relative z-10 w-full aspect-square object-cover rounded-xl shadow-md" style={{ clipPath: "polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%)" }} />
               </div>
               <div className="w-full sm:w-3/5">
-                <h3 className="text-[24px] font-semibold text-[#1A2733] mb-4">We don't upsell. Ever.</h3>
-                <p className="text-[#5C6B77] text-[16px] leading-relaxed">
+                <h3 className="text-[24px] font-bold text-[#FF7A3D] mb-4">We don't upsell. Ever.</h3>
+                <p className="text-[#42505C] text-[16px] leading-relaxed">
                   Years ago, a technician I trained almost talked a customer into a full system replacement for what turned out to be a $40 part. We let him go that week. It's the one rule that's never bent.
                 </p>
               </div>
             </div>
 
-            {/* Block 2 */}
             <div className="flex flex-col sm:flex-row gap-8 sm:gap-16 items-center">
               <div className="w-full sm:w-2/5 relative">
                 <div className="absolute top-3 -left-3 w-full h-full bg-[#FF7A3D] rounded-xl z-0 opacity-20"></div>
                 <img src={valuesRespect} alt="Respecting your home" className="relative z-10 w-full aspect-square object-cover rounded-xl shadow-md" style={{ clipPath: "polygon(15% 0, 100% 0, 100% 100%, 0 100%, 0 15%)" }} />
               </div>
               <div className="w-full sm:w-3/5">
-                <h3 className="text-[24px] font-semibold text-[#1A2733] mb-4">Your home, treated like ours.</h3>
-                <p className="text-[#5C6B77] text-[16px] leading-relaxed">
+                <h3 className="text-[24px] font-bold text-[#2E9FE0] mb-4">Your home, treated like ours.</h3>
+                <p className="text-[#42505C] text-[16px] leading-relaxed">
                   Shoe covers, drop cloths, cleanup before we leave — every time, no exceptions. We've all been the homeowner waiting at the door, wondering if a stranger's about to track mud through the kitchen.
                 </p>
               </div>
             </div>
 
-            {/* Block 3 */}
             <div className="flex flex-col sm:flex-row-reverse gap-8 sm:gap-16 items-center">
               <div className="w-full sm:w-2/5 relative">
                 <div className="absolute -top-3 -right-3 w-full h-full bg-[#2E9FE0] rounded-xl z-0 opacity-20"></div>
                 <img src={valuesPhone} alt="Real people answering" className="relative z-10 w-full aspect-square object-cover rounded-xl shadow-md" style={{ clipPath: "polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%)" }} />
               </div>
               <div className="w-full sm:w-3/5">
-                <h3 className="text-[24px] font-semibold text-[#1A2733] mb-4">Real people answer the phone.</h3>
-                <p className="text-[#5C6B77] text-[16px] leading-relaxed">
+                <h3 className="text-[24px] font-bold text-[#FF7A3D] mb-4">Real people answer the phone.</h3>
+                <p className="text-[#42505C] text-[16px] leading-relaxed">
                   No call centers, no scripts. If you call at 2am because your furnace died in January, you're talking to someone who can actually do something about it.
                 </p>
               </div>
@@ -99,43 +99,44 @@ export default function About() {
           </div>
         </div>
 
-        {/* Team Grid */}
-        <div className="py-24 max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-semibold text-[#1A2733] mb-4">The people who'll actually show up at your door.</h2>
-            <p className="text-[#5C6B77] text-[17px] max-w-2xl mx-auto">
-              Every technician is background-checked, licensed, and someone we'd trust in our own home.
-            </p>
-          </div>
+        {/* Team Grid — blue bg matching testimonials */}
+        <div style={{ background: "#DDF0FA" }} className="py-24 border-b border-[#2E9FE0]/15">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="text-center mb-4">
+              <h2 className="text-3xl font-bold text-[#1A2733] mb-3">The people who'll actually show up at your door.</h2>
+              <p className="text-[#42505C] font-medium text-[17px] max-w-2xl mx-auto">
+                Every technician is background-checked, licensed, and someone we'd trust in our own home. No contractors, no day-laborers — just our team.
+              </p>
+            </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { name: "Dale Whitman", role: "Owner & Founder", detail: "Ohio native, dad of three, fixes furnaces faster than he admits.", init: "DW" },
-              { name: "Tori Kim", role: "Lead Technician", detail: "8 years with the company, knows every HVAC brand in the valley by sound.", init: "TK" },
-              { name: "Marcus Webb", role: "Service Manager", detail: "Former Navy mechanic. Nothing rattles him, including rattling ductwork.", init: "MW" },
-              { name: "Priya Okafor", role: "Office Manager", detail: "The one who actually keeps everything running. Dale just won't admit it.", init: "PO" }
-            ].map((member, i) => (
-              <div key={i} className="bg-white rounded-2xl p-6 shadow-sm border border-[#E5E9EC] hover:shadow-md transition-shadow">
-                <div className="w-14 h-14 rounded-full bg-[#DDF0FA] text-[#185FA5] flex items-center justify-center font-bold text-[18px] mb-5">
-                  {member.init}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+              {[
+                { name: "Dale Whitman", role: "Owner & Founder", detail: "Ohio native, dad of three, fixes furnaces faster than he admits.", init: "DW" },
+                { name: "Tori Kim", role: "Lead Technician", detail: "8 years with the company, knows every HVAC brand in the valley by sound.", init: "TK" },
+                { name: "Marcus Webb", role: "Service Manager", detail: "Former Navy mechanic. Nothing rattles him, including rattling ductwork.", init: "MW" },
+                { name: "Priya Okafor", role: "Office Manager", detail: "The one who actually keeps everything running. Dale just won't admit it.", init: "PO" }
+              ].map((member, i) => (
+                <div key={i} className="bg-white rounded-2xl p-6 shadow-sm border border-[#2E9FE0]/15 hover:shadow-md transition-shadow">
+                  <div className="w-14 h-14 rounded-full bg-[#2E9FE0]/15 text-[#185FA5] flex items-center justify-center font-bold text-[18px] mb-5">
+                    {member.init}
+                  </div>
+                  <h4 className="text-[18px] font-bold text-[#1A2733] mb-1">{member.name}</h4>
+                  <div className="text-[#2E9FE0] font-semibold text-[13px] mb-4">{member.role}</div>
+                  <p className="text-[#42505C] text-[14px] leading-relaxed">{member.detail}</p>
                 </div>
-                <h4 className="text-[18px] font-semibold text-[#1A2733] mb-1">{member.name}</h4>
-                <div className="text-[#2E9FE0] font-medium text-[13px] mb-4">{member.role}</div>
-                <p className="text-[#5C6B77] text-[14px] leading-relaxed">{member.detail}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
         {/* Timeline */}
         <div className="bg-[#1A2733] py-24 text-white">
           <div className="max-w-5xl mx-auto px-4 sm:px-6">
-            <h2 className="text-3xl font-semibold mb-16 text-center">A few milestones along the way.</h2>
+            <h2 className="text-3xl font-bold mb-4 text-center">A few milestones along the way.</h2>
+            <p className="text-center text-white/70 font-medium text-[16px] mb-14 max-w-xl mx-auto">From one van in a garage to Ashford's most trusted HVAC team.</p>
             
             <div className="relative">
-              {/* Desktop Line */}
               <div className="hidden md:block absolute top-[11px] left-0 w-full h-[2px] bg-[#2E9FE0]/30"></div>
-              {/* Mobile Line */}
               <div className="md:hidden absolute top-0 left-[11px] w-[2px] h-full bg-[#2E9FE0]/30"></div>
 
               <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-4 relative">
@@ -157,7 +158,7 @@ export default function About() {
                     <div className="absolute left-0 top-0 md:left-1/2 md:-translate-x-1/2 w-6 h-6 rounded-full bg-[#1A2733] border-4 border-[#2E9FE0] z-10"></div>
                     <div className="md:pt-10">
                       <div className="font-bold text-[18px] mb-2">{item.year}</div>
-                      <div className="text-[#A7B2BB] text-[14px] leading-snug">{item.text}</div>
+                      <div className="text-white/70 text-[14px] leading-snug">{item.text}</div>
                     </div>
                   </motion.div>
                 ))}
@@ -173,11 +174,12 @@ export default function About() {
               <img src={communityImg} alt="Community involvement" className="w-full h-full object-cover min-h-[300px]" />
             </div>
             <div className="w-full md:w-1/2 p-10 md:p-14 flex flex-col justify-center">
-              <h2 className="text-3xl font-semibold text-[#1A2733] mb-6">Ashford is more than a service area.</h2>
-              <p className="text-[#5C6B77] text-[16px] leading-relaxed mb-6">
-                Every year, we donate a full furnace replacement to a family in the Ashford area who can't afford one — nominated by our customers. We sponsor the Eastside Youth Soccer League. 
+              <h2 className="text-3xl font-bold text-[#1A2733] mb-3">Ashford is more than a service area.</h2>
+              <p className="text-[#FF7A3D] font-semibold text-[16px] mb-5">We live here. We give back here.</p>
+              <p className="text-[#42505C] text-[16px] leading-relaxed mb-6">
+                Every year, we donate a full furnace replacement to a family in the Ashford area who can't afford one — nominated by our customers. We sponsor the Eastside Youth Soccer League.
               </p>
-              <p className="text-[#1A2733] font-medium text-[18px]">
+              <p className="text-[#1A2733] font-bold text-[18px]">
                 We're not just in Ashford, we're from here.
               </p>
             </div>

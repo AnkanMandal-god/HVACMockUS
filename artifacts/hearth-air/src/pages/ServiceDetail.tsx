@@ -3,6 +3,7 @@ import { Link, useParams } from "wouter";
 import { Navigation } from "@/components/home/Navigation";
 import { FinalCTASection, Footer } from "@/components/home/FinalCTA";
 import { FAQAccordion } from "@/components/shared/FAQAccordion";
+import { FAQFloatingIcons } from "@/components/home/FAQ";
 import { Phone, CheckCircle2, Clock, DollarSign, ArrowRight, Star } from "lucide-react";
 import serviceFurnace from "@/assets/service-furnace.png";
 import serviceAc from "@/assets/service-ac.png";
@@ -15,6 +16,7 @@ type ServiceData = {
   categorySlug: string;
   h1: string;
   tagline: string;
+  subtitle: string;
   image: string;
   symptoms: string[];
   scopeItems: string[];
@@ -36,6 +38,7 @@ const serviceData: Record<string, ServiceData> = {
     categorySlug: "heating",
     h1: "Furnace Repair in Ashford, OH",
     tagline: "Fast, reliable fixes when the heat goes out.",
+    subtitle: "Same-day service available. Licensed technicians with fully stocked trucks arrive ready to diagnose and repair all major brands — no waiting for parts, no second visits.",
     image: serviceFurnace,
     symptoms: ["Blowing cold air", "Strange noises", "Frequent cycling", "High energy bills", "Pilot light issues"],
     scopeItems: [
@@ -69,6 +72,7 @@ const serviceData: Record<string, ServiceData> = {
     categorySlug: "cooling",
     h1: "AC Repair in Ashford, OH",
     tagline: "Emergency service to beat the summer heat.",
+    subtitle: "When your AC stops working in July, you need someone there today — not next week. We respond within 2 hours for emergencies and carry parts for over 90% of common repairs on every truck.",
     image: serviceAc,
     symptoms: ["Warm air from vents", "Weak airflow", "Leaking water/refrigerant", "Musty odors", "Thermostat unresponsive"],
     scopeItems: [
@@ -102,6 +106,7 @@ const serviceData: Record<string, ServiceData> = {
     categorySlug: "air-quality",
     h1: "Air Quality Services in Ashford, OH",
     tagline: "Breathe easier with advanced filtration and ventilation.",
+    subtitle: "Modern homes trap dust, dander, allergens, and pollutants inside. We install whole-home filtration, UV purifiers, and humidity controls to give you cleaner, healthier air — room by room.",
     image: serviceAirQuality,
     symptoms: ["Excessive dust", "Lingering odors", "Increased allergies", "Dry/scratchy throat", "Stuffy air"],
     scopeItems: [
@@ -135,6 +140,7 @@ const serviceData: Record<string, ServiceData> = {
     categorySlug: "commercial",
     h1: "Commercial HVAC Services in Ashford",
     tagline: "Keep your business running without climate interruptions.",
+    subtitle: "From rooftop units to server room cooling, we service, repair, and maintain commercial systems of all sizes — with priority dispatch, detailed reporting, and after-hours availability to keep your business running.",
     image: serviceCommercial,
     symptoms: ["Hot/cold spots", "Loud rooftop units", "Unexpected shutdowns", "Rising utility costs", "Poor indoor air quality"],
     scopeItems: [
@@ -168,7 +174,8 @@ const serviceData: Record<string, ServiceData> = {
     categorySlug: "heating",
     h1: "Heat Pump Repair in Ashford, OH",
     tagline: "Expert service for year-round comfort systems.",
-    image: serviceFurnace, // Reuse for simplicity or could generate specific
+    subtitle: "Heat pumps handle both heating and cooling — which means they need technicians who truly understand them. We diagnose reversing valves, defrost boards, and refrigerant issues other companies misdiagnose.",
+    image: serviceFurnace,
     symptoms: ["Stuck in cooling mode", "Ice buildup on outdoor unit", "Auxiliary heat always on", "Short cycling", "Noisy operation"],
     scopeItems: [
       "Reversing valve inspection and testing.",
@@ -201,6 +208,7 @@ const serviceData: Record<string, ServiceData> = {
     categorySlug: "air-quality",
     h1: "Ductwork Services in Ashford, OH",
     tagline: "Stop cooling the attic and start cooling your home.",
+    subtitle: "Leaky, damaged, or poorly designed ductwork can waste 20–30% of conditioned air before it reaches a single room. We inspect, seal, and repair duct systems to make your HVAC work the way it was designed to.",
     image: serviceAirQuality,
     symptoms: ["Uneven room temperatures", "Whistling or rattling noises", "High energy bills", "Excessive dust", "Rooms that never get warm"],
     scopeItems: [
@@ -240,8 +248,8 @@ export default function ServiceDetail() {
         <Navigation />
         <div className="flex-1 flex flex-col items-center justify-center text-center p-8">
           <h1 className="text-3xl font-semibold mb-4 text-[#1A2733]">Service Not Found</h1>
-          <p className="text-[#5C6B77] mb-8">The service you're looking for doesn't exist.</p>
-          <Link href="/" className="bg-[#FF7A3D] text-white px-6 py-3 rounded-lg font-medium">Return Home</Link>
+          <p className="text-[#42505C] mb-8">The service you're looking for doesn't exist.</p>
+          <Link href="/" className="bg-[#FF7A3D] text-white px-6 py-3 rounded-lg font-bold">Return Home</Link>
         </div>
         <Footer />
       </div>
@@ -256,7 +264,6 @@ export default function ServiceDetail() {
         {/* Header */}
         <div className="bg-[#FAFBFC] pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-[#E5E9EC]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            
             <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
               <div className="flex-1 w-full">
                 {/* Breadcrumb */}
@@ -265,22 +272,25 @@ export default function ServiceDetail() {
                   <span>/</span>
                   <Link href={`/#${service.categorySlug}`} className="hover:text-[#2E9FE0] transition-colors">{service.category}</Link>
                   <span>/</span>
-                  <span className="text-[#1A2733] font-medium">{service.name}</span>
+                  <span className="text-[#1A2733] font-semibold">{service.name}</span>
                 </div>
 
-                <div className="text-[#2E9FE0] font-semibold text-[13px] uppercase tracking-wider mb-3">{service.category}</div>
-                <h1 className="text-4xl sm:text-[42px] font-semibold text-[#1A2733] mb-5 tracking-tight leading-tight">
+                <div className="text-[#2E9FE0] font-bold text-[13px] uppercase tracking-wider mb-3">{service.category}</div>
+                <h1 className="text-4xl sm:text-[42px] font-bold text-[#1A2733] mb-4 tracking-tight leading-tight">
                   {service.h1}
                 </h1>
-                <p className="text-[#5C6B77] text-[18px] mb-10 max-w-[500px] leading-relaxed">
+                <p className="text-[#FF7A3D] font-semibold text-[18px] mb-3">
                   {service.tagline}
+                </p>
+                <p className="text-[#42505C] text-[16px] mb-10 max-w-[520px] leading-relaxed">
+                  {service.subtitle}
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <Link href="/contact" className="bg-[#FF7A3D] text-white px-8 py-3.5 rounded-lg font-medium text-[15px] hover:bg-opacity-90 transition-colors text-center">
+                  <Link href="/contact" className="bg-[#FF7A3D] text-white px-8 py-3.5 rounded-lg font-bold text-[16px] hover:bg-opacity-90 transition-colors text-center shadow-md">
                     Schedule Service
                   </Link>
-                  <a href="tel:6145550142" className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg font-medium text-[15px] text-[#1A2733] border-2 border-[#E5E9EC] hover:border-[#2E9FE0] hover:text-[#2E9FE0] transition-colors">
+                  <a href="tel:6145550142" className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg font-semibold text-[15px] text-[#1A2733] border-2 border-[#C5D5E0] hover:border-[#2E9FE0] hover:text-[#2E9FE0] transition-colors">
                     <Phone className="w-4 h-4" />
                     (614) 555-0142
                   </a>
@@ -293,7 +303,6 @@ export default function ServiceDetail() {
                 </div>
               </div>
             </div>
-
           </div>
         </div>
 
@@ -303,7 +312,7 @@ export default function ServiceDetail() {
             <div className="flex-1 flex gap-4">
               <CheckCircle2 className="w-6 h-6 text-[#2E9FE0] flex-shrink-0 mt-0.5" />
               <div>
-                <h4 className="font-semibold text-[#1A2733] text-[15px] mb-1">Common signs</h4>
+                <h4 className="font-bold text-[#1A2733] text-[15px] mb-1">Common signs</h4>
                 <p className="text-[#42505C] text-[14px] leading-relaxed">{service.symptoms.join(" · ")}</p>
               </div>
             </div>
@@ -311,7 +320,7 @@ export default function ServiceDetail() {
             <div className="flex-1 flex gap-4">
               <Clock className="w-6 h-6 text-[#2E9FE0] flex-shrink-0 mt-0.5" />
               <div>
-                <h4 className="font-semibold text-[#1A2733] text-[15px] mb-1">Response time</h4>
+                <h4 className="font-bold text-[#1A2733] text-[15px] mb-1">Response time</h4>
                 <p className="text-[#42505C] text-[14px] leading-relaxed">Same-day or next-day for most visits. 24/7 for emergencies.</p>
               </div>
             </div>
@@ -319,7 +328,7 @@ export default function ServiceDetail() {
             <div className="flex-1 flex gap-4">
               <DollarSign className="w-6 h-6 text-[#2E9FE0] flex-shrink-0 mt-0.5" />
               <div>
-                <h4 className="font-semibold text-[#1A2733] text-[15px] mb-1">Pricing</h4>
+                <h4 className="font-bold text-[#1A2733] text-[15px] mb-1">Pricing</h4>
                 <p className="text-[#42505C] text-[14px] leading-relaxed">$79 diagnostic fee, credited toward any repair. Upfront pricing.</p>
               </div>
             </div>
@@ -330,12 +339,12 @@ export default function ServiceDetail() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-24">
           <div className={`flex flex-col ${serviceSlug === 'furnace-repair' ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 lg:gap-20 items-center`}>
             <div className="flex-1">
-              <h2 className="text-3xl font-semibold text-[#1A2733] mb-6">{service.introHeading}</h2>
-              <p className="text-[#5C6B77] text-[17px] leading-relaxed mb-8">{service.introText}</p>
+              <h2 className="text-3xl font-bold text-[#2E9FE0] mb-5">{service.introHeading}</h2>
+              <p className="text-[#42505C] text-[17px] leading-relaxed mb-8">{service.introText}</p>
               
               <ul className="space-y-3">
                 {service.symptoms.map((symptom, i) => (
-                  <li key={i} className="flex items-start gap-3 text-[#1A2733] text-[16px] font-medium">
+                  <li key={i} className="flex items-start gap-3 text-[#1A2733] text-[16px] font-semibold">
                     <CheckCircle2 className="w-5 h-5 text-[#2E9FE0] flex-shrink-0 mt-0.5" />
                     {symptom}
                   </li>
@@ -348,46 +357,48 @@ export default function ServiceDetail() {
           </div>
         </div>
 
-        {/* What's Included */}
-        <div className="bg-[#FAFBFC] py-20 border-y border-[#E5E9EC]">
+        {/* What's Included — blue bg matching testimonials */}
+        <div style={{ background: "#DDF0FA" }} className="py-20 border-y border-[#2E9FE0]/15">
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
-            <h2 className="text-3xl font-semibold text-[#1A2733] mb-12 text-center">What's included in a {service.name.toLowerCase()} visit</h2>
+            <h2 className="text-3xl font-bold text-[#1A2733] mb-3 text-center">What's included in a {service.name.toLowerCase()} visit</h2>
+            <p className="text-center text-[#42505C] font-medium text-[16px] mb-12">Every visit follows the same rigorous process — no shortcuts, no guesswork.</p>
             
-            <div className="relative border-l-2 border-[#2E9FE0]/30 ml-4 space-y-10">
+            <div className="relative border-l-2 border-[#2E9FE0]/40 ml-4 space-y-10">
               {service.scopeItems.map((item, i) => (
                 <div key={i} className="relative pl-8">
-                  <div className="absolute -left-[17px] top-0 w-8 h-8 rounded-full bg-[#2E9FE0] text-white flex items-center justify-center text-[14px] font-bold border-4 border-[#FAFBFC]">
+                  <div className="absolute -left-[17px] top-0 w-8 h-8 rounded-full bg-[#2E9FE0] text-white flex items-center justify-center text-[14px] font-bold border-4 border-[#DDF0FA]">
                     {i + 1}
                   </div>
-                  <p className="text-[17px] text-[#1A2733] font-medium pt-1">{item}</p>
+                  <p className="text-[17px] text-[#1A2733] font-semibold pt-1">{item}</p>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Pricing Transparency & Mini Testimonial Row */}
+        {/* Pricing & Testimonial */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-24">
           <div className="grid md:grid-cols-2 gap-12 items-start">
             
             {/* Pricing Card */}
             <div>
-              <h2 className="text-2xl font-semibold text-[#1A2733] mb-6">Honest, upfront pricing — always</h2>
+              <h2 className="text-2xl font-bold text-[#1A2733] mb-2">Honest, upfront pricing — always</h2>
+              <p className="text-[#42505C] text-[15px] mb-6">No estimates that balloon after the fact. We quote it before we do it.</p>
               <div className="bg-[#DDF0FA] rounded-2xl p-8 border border-[#2E9FE0]/20">
                 <p className="text-[#42505C] text-[16px] leading-relaxed mb-6">
                   {service.pricingText}
                 </p>
                 <div className="space-y-4">
                   <div className="flex justify-between items-center border-b border-[#2E9FE0]/20 pb-4">
-                    <span className="text-[#1A2733] font-medium">Diagnostic Fee</span>
+                    <span className="text-[#1A2733] font-semibold">Diagnostic Fee</span>
                     <span className="text-[#1A2733] font-bold">$79</span>
                   </div>
                   <div className="flex justify-between items-center border-b border-[#2E9FE0]/20 pb-4">
-                    <span className="text-[#1A2733] font-medium">Repair Estimates</span>
+                    <span className="text-[#1A2733] font-semibold">Repair Estimates</span>
                     <span className="text-[#1A2733] font-bold">Free with repair</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-[#1A2733] font-medium">Replacement Estimates</span>
+                    <span className="text-[#1A2733] font-semibold">Replacement Estimates</span>
                     <span className="text-[#1A2733] font-bold">100% Free</span>
                   </div>
                 </div>
@@ -396,12 +407,13 @@ export default function ServiceDetail() {
 
             {/* Testimonial */}
             <div>
-              <h2 className="text-2xl font-semibold text-[#1A2733] mb-6">From your neighbors</h2>
+              <h2 className="text-2xl font-bold text-[#1A2733] mb-2">From your neighbors</h2>
+              <p className="text-[#42505C] text-[15px] mb-6">Real customers, real results.</p>
               <div className="bg-white rounded-2xl p-8 border border-[#E5E9EC] shadow-sm">
-                <div className="flex gap-1 mb-6 text-[#FF7A3D]">
+                <div className="flex gap-1 mb-6 text-[#F59E0B]">
                   {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-current" />)}
                 </div>
-                <p className="text-[18px] text-[#1A2733] leading-relaxed font-medium mb-8">
+                <p className="text-[18px] text-[#1A2733] leading-relaxed font-semibold mb-8">
                   "{service.testimonialQuote}"
                 </p>
                 <div className="flex items-center gap-4">
@@ -409,7 +421,7 @@ export default function ServiceDetail() {
                     {service.testimonialName.charAt(0)}
                   </div>
                   <div>
-                    <div className="font-semibold text-[#1A2733] text-[15px]">{service.testimonialName}</div>
+                    <div className="font-bold text-[#1A2733] text-[15px]">{service.testimonialName}</div>
                     <div className="text-[13px] text-[#5C6B77]">{service.testimonialService}</div>
                   </div>
                 </div>
@@ -419,25 +431,27 @@ export default function ServiceDetail() {
           </div>
         </div>
 
-        {/* FAQ Section */}
-        <div className="bg-[#FAFBFC] py-24 border-y border-[#E5E9EC]">
-          <div className="max-w-[760px] mx-auto px-4 sm:px-6">
-            <h2 className="text-3xl font-semibold text-[#1A2733] text-center mb-10">Frequently asked questions</h2>
+        {/* FAQ Section — pale orange with floating icons */}
+        <div className="relative overflow-hidden" style={{ background: "#FEE8D6" }}>
+          <FAQFloatingIcons />
+          <div className="max-w-[760px] mx-auto px-4 sm:px-6 py-20 relative z-20">
+            <h2 className="text-3xl font-bold text-[#1A2733] text-center mb-3">Frequently asked questions</h2>
+            <p className="text-center text-[#42505C] font-medium text-[16px] mb-10">Everything you need to know before you book.</p>
             <FAQAccordion items={service.faqItems} />
           </div>
         </div>
 
         {/* Related Services */}
         <div className="py-20 max-w-7xl mx-auto px-4 sm:px-6">
-          <h2 className="text-[18px] font-semibold text-[#5C6B77] mb-6 uppercase tracking-wider">You might also need</h2>
+          <h2 className="text-[20px] font-bold text-[#2E9FE0] mb-6 uppercase tracking-wider">You might also need</h2>
           <div className="flex flex-wrap gap-4">
             {service.relatedServices.map((related, i) => (
               <Link 
                 key={i} 
                 href={`/service/${related.slug}`}
-                className="flex items-center gap-2 px-6 py-4 rounded-xl border border-[#E5E9EC] bg-white hover:border-[#2E9FE0] hover:shadow-md transition-all group"
+                className="flex items-center gap-2 px-6 py-4 rounded-xl border-2 border-[#C5E4F5] bg-white hover:border-[#2E9FE0] hover:shadow-md transition-all group"
               >
-                <span className="text-[#1A2733] font-medium text-[15px]">{related.name}</span>
+                <span className="text-[#1A2733] font-semibold text-[15px]">{related.name}</span>
                 <ArrowRight className="w-4 h-4 text-[#2E9FE0] transform group-hover:translate-x-1 transition-transform" />
               </Link>
             ))}
