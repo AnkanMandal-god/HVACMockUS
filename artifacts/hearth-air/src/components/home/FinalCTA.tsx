@@ -3,7 +3,7 @@ import { Phone } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 
-const DEEP_BLUE = "#1B6FA8";
+const DEEP_BLUE = "#2E9FE0";
 
 interface FinalCTASectionProps {
   heading?: string;
@@ -26,7 +26,7 @@ export function FinalCTASection({
           <h2 className="text-3xl sm:text-[38px] md:text-[42px] font-bold text-white mb-5 leading-tight tracking-tight">
             {heading}
           </h2>
-          <p className="text-[17px] sm:text-[18px] text-white/70 mb-9">
+          <p className="text-[17px] sm:text-[18px] text-white/75 mb-9">
             {subtext}
           </p>
 
@@ -39,7 +39,18 @@ export function FinalCTASection({
             </Link>
             <a
               href="tel:6145550142"
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-medium text-[16px] text-white hover:bg-white/10 transition-colors"
+              className="call-btn w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-medium text-[16px] text-white transition-all duration-200"
+              style={{ border: "2px solid rgba(255,122,61,0.5)" }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.borderColor = "#FF7A3D";
+                (e.currentTarget as HTMLElement).style.background = "rgba(255,122,61,0.12)";
+                (e.currentTarget as HTMLElement).style.boxShadow = "0 0 16px rgba(255,122,61,0.25)";
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,122,61,0.5)";
+                (e.currentTarget as HTMLElement).style.background = "transparent";
+                (e.currentTarget as HTMLElement).style.boxShadow = "none";
+              }}
             >
               <Phone className="w-4 h-4" />
               <span>(614) 555-0142</span>

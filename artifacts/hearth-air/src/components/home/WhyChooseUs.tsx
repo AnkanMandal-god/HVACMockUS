@@ -1,8 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, UserCheck, CalendarDays, Shield, Banknote } from "lucide-react";
+import { UserCheck, CalendarDays, Shield, Banknote } from "lucide-react";
 import teamImg from "@/assets/team.png";
-import { Link } from "wouter";
 
 export function WhyChooseUs() {
   const points = [
@@ -27,6 +26,12 @@ export function WhyChooseUs() {
       icon: Shield
     }
   ];
+
+  const scrollToTestimonials = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const el = document.getElementById("testimonials");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <section
@@ -89,12 +94,16 @@ export function WhyChooseUs() {
               ))}
             </div>
 
-            <Link href="#testimonials" className="inline-flex items-center gap-1.5 text-[#FF7A3D] font-medium text-[16px] group hover:underline">
+            <a
+              href="#testimonials"
+              onClick={scrollToTestimonials}
+              className="inline-flex items-center gap-1.5 text-[#FF7A3D] font-medium text-[16px] group hover:underline cursor-pointer"
+            >
               See what our customers say
               <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
-            </Link>
+            </a>
           </div>
 
         </div>

@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { Phone, MapPin, Menu, X, ChevronDown, Flame, Fan, Shield, Wrench, Thermometer, Zap } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const DEEP_BLUE = "#1B6FA8";
+const DEEP_BLUE = "#2E9FE0";
 
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false);

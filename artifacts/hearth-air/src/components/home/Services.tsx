@@ -7,8 +7,6 @@ import coolingImg from "@/assets/cooling.png";
 import aqImg from "@/assets/air-quality.png";
 import commercialImg from "@/assets/commercial.png";
 
-const CUT_CORNER = 'polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px)';
-
 const primaryServices = [
   {
     title: "Heating",
@@ -49,18 +47,18 @@ const primaryServices = [
 ];
 
 const secondaryServices = [
-  { name: "Emergency repair", icon: ShieldAlert, accent: "#FF7A3D", bg: "#FEE8D6" },
-  { name: "Maintenance plans", icon: Calendar, accent: "#2E9FE0", bg: "#DDF0FA" },
-  { name: "Smart thermostats", icon: Thermometer, accent: "#FF7A3D", bg: "#FEE8D6" },
-  { name: "Indoor air quality", icon: Search, accent: "#2E9FE0", bg: "#DDF0FA" },
-  { name: "Ductwork & sealing", icon: Wind, accent: "#FF7A3D", bg: "#FEE8D6" },
-  { name: "New construction", icon: Building2, accent: "#2E9FE0", bg: "#DDF0FA" },
-  { name: "Heat pump installs", icon: Zap, accent: "#FF7A3D", bg: "#FEE8D6" },
-  { name: "Water heaters", icon: Droplets, accent: "#2E9FE0", bg: "#DDF0FA" },
-  { name: "Zoning systems", icon: Settings, accent: "#FF7A3D", bg: "#FEE8D6" },
-  { name: "Energy audits", icon: Search, accent: "#2E9FE0", bg: "#DDF0FA" },
-  { name: "Financing", icon: Banknote, accent: "#FF7A3D", bg: "#FEE8D6" },
-  { name: "Seasonal tune-ups", icon: Wrench, accent: "#2E9FE0", bg: "#DDF0FA" },
+  { name: "Emergency repair", icon: ShieldAlert, accent: "#FF7A3D", border: "#FF7A3D" },
+  { name: "Maintenance plans", icon: Calendar, accent: "#2E9FE0", border: "#2E9FE0" },
+  { name: "Smart thermostats", icon: Thermometer, accent: "#FF7A3D", border: "#FF7A3D" },
+  { name: "Indoor air quality", icon: Search, accent: "#2E9FE0", border: "#2E9FE0" },
+  { name: "Ductwork & sealing", icon: Wind, accent: "#FF7A3D", border: "#FF7A3D" },
+  { name: "New construction", icon: Building2, accent: "#2E9FE0", border: "#2E9FE0" },
+  { name: "Heat pump installs", icon: Zap, accent: "#FF7A3D", border: "#FF7A3D" },
+  { name: "Water heaters", icon: Droplets, accent: "#2E9FE0", border: "#2E9FE0" },
+  { name: "Zoning systems", icon: Settings, accent: "#FF7A3D", border: "#FF7A3D" },
+  { name: "Energy audits", icon: Search, accent: "#2E9FE0", border: "#2E9FE0" },
+  { name: "Financing", icon: Banknote, accent: "#FF7A3D", border: "#FF7A3D" },
+  { name: "Seasonal tune-ups", icon: Wrench, accent: "#2E9FE0", border: "#2E9FE0" },
 ];
 
 export function Services() {
@@ -113,22 +111,21 @@ export function Services() {
           ))}
         </div>
 
-        {/* Tier 2 Services — 4-column cut-corner grid */}
+        {/* Tier 2 Services — 4-column bordered cards */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.5 }}
-          className="grid grid-cols-2 sm:grid-cols-4 gap-4"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-5"
         >
           {secondaryServices.map((service, i) => (
             <div
               key={i}
-              className="flex flex-col items-center justify-center gap-3 p-5 cursor-default group transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
-              style={{
-                clipPath: CUT_CORNER,
-                background: service.bg,
-              }}
+              className="flex flex-col items-center justify-center gap-3 py-7 px-4 rounded-xl bg-white cursor-default group transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+              style={{ border: `2px solid ${service.border}30` }}
+              onMouseEnter={e => (e.currentTarget.style.borderColor = service.border + "80")}
+              onMouseLeave={e => (e.currentTarget.style.borderColor = service.border + "30")}
             >
               <service.icon
                 className="w-7 h-7 transition-colors duration-200"
