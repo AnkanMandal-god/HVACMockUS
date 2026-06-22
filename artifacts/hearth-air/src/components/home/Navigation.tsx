@@ -3,6 +3,8 @@ import { Link } from "wouter";
 import { Phone, MapPin, Menu, X, ChevronDown, Flame, Fan, Shield, Wrench, Thermometer, Zap } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
+const DEEP_BLUE = "#1B6FA8";
+
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -60,30 +62,36 @@ export function Navigation() {
       </div>
 
       {/* Main Nav */}
-      <header className={`bg-[#FAFBFC] border-b border-[#E5E9EC] transition-shadow duration-300 sticky top-0 ${scrolled ? "shadow-sm" : ""}`}>
+      <header
+        className={`transition-shadow duration-300 sticky top-0 ${scrolled ? "shadow-md" : ""}`}
+        style={{ background: DEEP_BLUE }}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[64px] md:h-[76px] flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
             <div className="text-[#FF7A3D]">
               <Flame className="w-6 h-6 fill-current" />
             </div>
-            <span className="text-[#1A2733] text-lg md:text-[20px] font-medium tracking-tight">Hearth & Air Co.</span>
+            <span className="text-white text-lg md:text-[20px] font-medium tracking-tight">Hearth & Air Co.</span>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-8">
             {services.map((category) => (
-              <div 
-                key={category.name} 
+              <div
+                key={category.name}
                 className="relative"
                 onMouseEnter={() => setActiveDropdown(category.name)}
                 onMouseLeave={() => setActiveDropdown(null)}
               >
-                <button className="flex items-center gap-1 text-[15px] text-[#42505C] hover:bg-[#DDF0FA] hover:text-[#1A2733] px-3 py-1.5 rounded-full transition-colors">
+                <button
+                  className="nav-link flex items-center gap-1 text-[15px] text-white/90 px-3 py-1.5 rounded-full transition-all duration-200"
+                  style={{ position: "relative" }}
+                >
                   {category.name}
                   <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeDropdown === category.name ? 'rotate-180' : ''}`} />
                 </button>
                 <AnimatePresence>
                   {activeDropdown === category.name && (
-                    <motion.div 
+                    <motion.div
                       initial={{ opacity: 0, y: 4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 4 }}
@@ -108,8 +116,8 @@ export function Navigation() {
                 </AnimatePresence>
               </div>
             ))}
-            <Link href="/service/air-quality" className="text-[15px] text-[#42505C] hover:bg-[#DDF0FA] hover:text-[#1A2733] px-3 py-1.5 rounded-full transition-colors">Air Quality</Link>
-            <Link href="/about" className="text-[15px] text-[#42505C] hover:bg-[#DDF0FA] hover:text-[#1A2733] px-3 py-1.5 rounded-full transition-colors">About</Link>
+            <Link href="/service/air-quality" className="nav-link text-[15px] text-white/90 px-3 py-1.5 rounded-full transition-all duration-200">Air Quality</Link>
+            <Link href="/about" className="nav-link text-[15px] text-white/90 px-3 py-1.5 rounded-full transition-all duration-200">About</Link>
           </nav>
 
           <div className="hidden lg:block">
@@ -118,26 +126,53 @@ export function Navigation() {
             </Link>
           </div>
 
-          <button className="lg:hidden text-[#1A2733]" onClick={() => setMobileMenuOpen(true)}>
+          <button className="lg:hidden text-white" onClick={() => setMobileMenuOpen(true)}>
             <Menu className="w-6 h-6" />
           </button>
         </div>
       </header>
 
+      <style dangerouslySetInnerHTML={{__html: `
+        .nav-link {
+          position: relative;
+          text-decoration: none;
+        }
+        .nav-link::after {
+          content: '';
+          position: absolute;
+          bottom: 2px;
+          left: 12px;
+          right: 12px;
+          height: 2px;
+          background: #FF7A3D;
+          border-radius: 2px;
+          transform: scaleX(0);
+          transition: transform 0.2s ease, opacity 0.2s ease;
+          opacity: 0;
+        }
+        .nav-link:hover {
+          color: #FF7A3D !important;
+        }
+        .nav-link:hover::after {
+          transform: scaleX(1);
+          opacity: 1;
+        }
+      `}} />
+
       {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <>
-            <motion.div 
-              initial={{ opacity: 0 }} 
-              animate={{ opacity: 1 }} 
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={closeMenu}
               className="fixed inset-0 bg-black/40 z-[60] lg:hidden"
             />
-            <motion.div 
-              initial={{ x: '100%' }} 
-              animate={{ x: 0 }} 
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: "spring", bounce: 0, duration: 0.3 }}
               className="fixed inset-y-0 right-0 w-full max-w-sm bg-white shadow-2xl z-[70] lg:hidden flex flex-col"

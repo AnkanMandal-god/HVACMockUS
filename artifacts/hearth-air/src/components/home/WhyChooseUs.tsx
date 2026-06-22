@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, UserCheck, CalendarDays, Shield } from "lucide-react";
+import { CheckCircle2, UserCheck, CalendarDays, Shield, Banknote } from "lucide-react";
 import teamImg from "@/assets/team.png";
 import { Link } from "wouter";
 
@@ -29,10 +29,15 @@ export function WhyChooseUs() {
   ];
 
   return (
-    <section className="bg-[#FAFBFC] py-20 md:py-28 overflow-hidden">
+    <section
+      className="py-20 md:py-28 overflow-hidden relative"
+      style={{
+        background: "linear-gradient(135deg, rgba(46,159,224,0.07) 0%, rgba(255,122,61,0.05) 100%), #FAFBFC",
+      }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-          
+
           <div className="w-full lg:w-[45%] relative">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
@@ -41,17 +46,17 @@ export function WhyChooseUs() {
               transition={{ duration: 0.6 }}
               className="relative mx-auto w-full max-w-[460px]"
             >
-              <div 
+              <div
                 className="absolute inset-0 bg-[#FF7A3D] translate-y-4 -translate-x-4"
                 style={{ clipPath: 'polygon(16px 0%, calc(100% - 16px) 0%, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0% calc(100% - 16px), 0% 16px)' }}
               />
-              <div 
+              <div
                 className="relative aspect-[3/4] w-full bg-gray-200 shadow-lg"
                 style={{ clipPath: 'polygon(16px 0%, calc(100% - 16px) 0%, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0% calc(100% - 16px), 0% 16px)' }}
               >
-                <img 
-                  src={teamImg} 
-                  alt="Our friendly team" 
+                <img
+                  src={teamImg}
+                  alt="Our friendly team"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -62,10 +67,10 @@ export function WhyChooseUs() {
             <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-semibold text-[#1A2733] mb-10 leading-tight">
               Honest pricing. No upselling. No surprises.
             </h2>
-            
+
             <div className="space-y-8 mb-10">
               {points.map((point, i) => (
-                <motion.div 
+                <motion.div
                   key={i}
                   initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -97,5 +102,3 @@ export function WhyChooseUs() {
     </section>
   );
 }
-
-import { Banknote } from "lucide-react";

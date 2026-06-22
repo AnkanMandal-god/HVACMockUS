@@ -3,6 +3,8 @@ import { Phone } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 
+const DEEP_BLUE = "#1B6FA8";
+
 interface FinalCTASectionProps {
   heading?: string;
   subtext?: string;
@@ -13,7 +15,7 @@ export function FinalCTASection({
   subtext = "Same-day appointments available across Ashford and the surrounding area."
 }: FinalCTASectionProps) {
   return (
-    <section className="bg-[#1A2733] py-20 md:py-28">
+    <section style={{ background: DEEP_BLUE }} className="py-14 md:py-20">
       <div className="max-w-[680px] mx-auto px-4 sm:px-6 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -21,24 +23,30 @@ export function FinalCTASection({
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-3xl sm:text-[36px] md:text-[40px] font-semibold text-white mb-6 leading-tight">
+          <h2 className="text-3xl sm:text-[38px] md:text-[42px] font-bold text-white mb-5 leading-tight tracking-tight">
             {heading}
           </h2>
-          <p className="text-[17px] sm:text-[18px] text-[#A7B2BB] mb-10">
+          <p className="text-[17px] sm:text-[18px] text-white/70 mb-9">
             {subtext}
           </p>
-          
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-5 mb-8">
-            <Link href="/contact" className="w-full sm:w-auto bg-[#FF7A3D] text-white px-10 py-4 rounded-lg font-medium text-[16px] hover:bg-opacity-90 transition-colors">
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-5 mb-7">
+            <Link
+              href="/contact"
+              className="w-full sm:w-auto bg-[#FF7A3D] text-white px-12 py-4 rounded-lg font-semibold text-[17px] hover:bg-opacity-90 transition-all shadow-lg hover:shadow-[0_0_24px_rgba(255,122,61,0.4)]"
+            >
               Schedule Service
             </Link>
-            <a href="tel:6145550142" className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-medium text-[16px] text-white hover:bg-white/10 transition-colors">
+            <a
+              href="tel:6145550142"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-medium text-[16px] text-white hover:bg-white/10 transition-colors"
+            >
               <Phone className="w-4 h-4" />
               <span>(614) 555-0142</span>
             </a>
           </div>
-          
-          <p className="text-[14px] text-[#5C6B77]">
+
+          <p className="text-[14px] text-white/40">
             No obligation. No pressure. Just honest answers.
           </p>
         </motion.div>
@@ -56,7 +64,7 @@ export function Footer() {
     <footer className="bg-[#1A2733] pt-16 pb-8 border-t border-white/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-          
+
           {/* Col 1 */}
           <div>
             <div className="flex items-center gap-2 mb-4 text-white">

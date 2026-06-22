@@ -1,0 +1,122 @@
+COLOR SYSTEM — FOLLOW STRICTLY, DO NOT INTRODUCE NEW COLORS
+- Existing palette only: 
+  1) Dark navy/charcoal (current header/footer color)
+  2) Orange accent (current button/link color)
+  3) Pale light blue tint (current trust-bar/map/testimonials background)
+- New addition needed: a deeper, more saturated version of the SAME light blue 
+  hue — for navbar and final CTA backgrounds, since solid white text needs 
+  contrast. Do not invent an unrelated blue shade.
+- New addition needed: a pale orange tint, matching the exact lightness/
+  saturation level of the existing pale light blue tint — used only for the 
+  FAQ section background.
+- Do not change the dark navy/charcoal anywhere except the final CTA section 
+  (see below). Footer stays as-is.
+
+1. NAVBAR
+- Background: change to the new deeper saturated blue (see Color System).
+- Text: white.
+- Hover state: on hover, each nav link gets an orange underline+text becomes orange in  it, smooth transition ~200ms.
+- Do not change navbar layout, logo, or button placement.
+
+2. HERO — SUBTEXT
+- Increase the subtext below the H1 from its current size to ~18-20px.
+- Do not change subtext color, weight, or content.
+
+3. HERO — FULL VIEWPORT FIT
+- Hero section min-height: 100vh, content vertically centered.
+- Verify nothing gets cut off on shorter screens (~768px height) — resize
+  H1/hero image slightly if needed rather than letting content overflow.
+- Do not change hero content or copy.
+
+4. HERO — "18 Years in Business" BADGE
+- Increase font size of the number "18".
+- Color the number (and optionally "Years in business" label) orange.
+- Do not change badge position, border, or shape.
+
+5. HERO — BACKGROUND GRADIENT
+- Add a soft diagonal gradient blending blue and orange, LOW OPACITY/light 
+  tint only — a wash, not a poster.
+- Text and photo must remain fully legible — do not increase gradient 
+  intensity if it reduces contrast.
+- Do not change hero photo, layout, or buttons.
+
+6. TRUST BADGES BAR (icons: Licensed & Insured, BBB Accredited, etc.)
+- Increase icon and text size.
+- Add thin vertical divider lines between each item.
+- Add a subtle hover effect (icon color shift or slight scale-up) on each 
+  item.
+- Do not change the existing pale blue background of this bar.
+- Do not add new badges or remove existing ones.
+- make the badge text appear below the icon not beside it
+
+7. SERVICES SECTION — CLICKABLE CARDS
+- Make the full card image clickable (not just the "Explore →" text link), 
+  linking to the respective service page.
+- Add a hover state on the image (slight zoom-in or overlay) to signal it's 
+  clickable.
+- Do not change card layout, image sourcing, or text content.
+
+8. SERVICES SECTION — SUB-FEATURE ICON GRID (12 small boxes: Emergency 
+   repair, Maintenance plans, etc.)
+- Give each box a light background tint (use existing pale blue or pale 
+  orange tint, alternating or consistent — your choice, stay within Color 
+  System).
+- Increase card+icon size and make icons colored (orange or blue) instead of thin 
+  outline.
+- Add a subtle hover lift/shadow effect.
+- Do not change grid structure, count, or text labels.
+-make it a 4*2 grid with cut corner cards for each icon.
+
+9. "HONEST PRICING" SECTION BACKGROUND
+- Add the same subtle blue-orange gradient wash used in the hero (#5), kept 
+  equally light/low-opacity.
+- Do not change layout, image, or text content of this section.
+
+10. MAP / SERVICE AREA SECTION
+- Add a stylized/cartoon map illustration as the background of the map box 
+  (flat illustrated style matching brand colors — not real Google Maps 
+  tiles).(use the google maps map of the area nd convert it to line style map not too elaborate)
+- Change the "Don't see your area? Ask us →" button to orange (matching 
+  primary button color).
+- Do not change pin placements, city list, or section copy.
+
+11. TESTIMONIALS SECTION
+- Convert the side testimonial cards into a carousel that auto-scrolls 
+  right to left in sequence.
+- Clicking any side card swaps its content into the main/large left card.
+- Add an "Add a Review" link/button that opens a modal popup containing a 
+  multi-step form: fields for name, rating, service type, review text.
+- The modal must use Next/Previous step navigation buttons — text only, NO 
+  EMOJIS anywhere in the modal(juss the stars for rating).
+- Do not change the section's existing pale blue background.
+- Do not remove the existing three testimonials shown.
+
+12. FINAL CTA SECTION (dark section above footer)
+- Change background from dark navy to the new deeper saturated blue (same 
+  blue used in navbar — see Color System), so header and final CTA visually 
+  match.
+- Reduce vertical padding by ~20-30% so the section feels tighter, not as 
+  tall.
+- Make the "Schedule Service" button more prominent — slightly larger size 
+  and/or subtle shadow/glow.
+- Increase contrast/weight on the headline text so it stands out against 
+  the new blue background.
+- Do not change the footer below this section — footer stays dark 
+  navy/charcoal as-is.
+- Do not change button text, phone number, or copy.
+
+13. FAQ SECTION
+- Change background from white to a pale orange tint, matching the exact 
+  lightness/saturation of the existing pale light blue tint used in the 
+  testimonials section.
+- Do not change accordion structure, icons, text, or any other styling in 
+  this section. This is a background-color-only change.
+
+GENERAL RULES
+- Do not change fonts, spacing systems, or layout structure in any section 
+  not explicitly listed above.
+- Do not introduce any new colors outside the Color System defined at the 
+  top.
+- Do not alter copy/text content anywhere unless explicitly instructed.
+- Test all hover/animation additions for smoothness (~150-250ms transitions) 
+  and make sure nothing breaks mobile responsiveness.

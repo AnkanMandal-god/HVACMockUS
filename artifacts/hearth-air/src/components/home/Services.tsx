@@ -7,6 +7,8 @@ import coolingImg from "@/assets/cooling.png";
 import aqImg from "@/assets/air-quality.png";
 import commercialImg from "@/assets/commercial.png";
 
+const CUT_CORNER = 'polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px)';
+
 const primaryServices = [
   {
     title: "Heating",
@@ -47,25 +49,25 @@ const primaryServices = [
 ];
 
 const secondaryServices = [
-  { name: "Emergency repair", icon: ShieldAlert },
-  { name: "Maintenance plans", icon: Calendar },
-  { name: "Smart thermostats", icon: Thermometer },
-  { name: "Indoor air quality", icon: Search },
-  { name: "Ductwork & sealing", icon: Wind },
-  { name: "New construction", icon: Building2 },
-  { name: "Heat pump installs", icon: Zap },
-  { name: "Water heaters", icon: Droplets },
-  { name: "Zoning systems", icon: Settings },
-  { name: "Energy audits", icon: Search },
-  { name: "Financing", icon: Banknote },
-  { name: "Seasonal tune-ups", icon: Wrench },
+  { name: "Emergency repair", icon: ShieldAlert, accent: "#FF7A3D", bg: "#FEE8D6" },
+  { name: "Maintenance plans", icon: Calendar, accent: "#2E9FE0", bg: "#DDF0FA" },
+  { name: "Smart thermostats", icon: Thermometer, accent: "#FF7A3D", bg: "#FEE8D6" },
+  { name: "Indoor air quality", icon: Search, accent: "#2E9FE0", bg: "#DDF0FA" },
+  { name: "Ductwork & sealing", icon: Wind, accent: "#FF7A3D", bg: "#FEE8D6" },
+  { name: "New construction", icon: Building2, accent: "#2E9FE0", bg: "#DDF0FA" },
+  { name: "Heat pump installs", icon: Zap, accent: "#FF7A3D", bg: "#FEE8D6" },
+  { name: "Water heaters", icon: Droplets, accent: "#2E9FE0", bg: "#DDF0FA" },
+  { name: "Zoning systems", icon: Settings, accent: "#FF7A3D", bg: "#FEE8D6" },
+  { name: "Energy audits", icon: Search, accent: "#2E9FE0", bg: "#DDF0FA" },
+  { name: "Financing", icon: Banknote, accent: "#FF7A3D", bg: "#FEE8D6" },
+  { name: "Seasonal tune-ups", icon: Wrench, accent: "#2E9FE0", bg: "#DDF0FA" },
 ];
 
 export function Services() {
   return (
     <section className="py-20 md:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        
+
         <div className="mb-16 text-center max-w-2xl mx-auto">
           <div className="text-[#2E9FE0] font-semibold text-[14px] uppercase tracking-wider mb-3">Our services</div>
           <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-semibold text-[#1A2733] mb-4 leading-tight">
@@ -87,16 +89,17 @@ export function Services() {
               transition={{ duration: 0.4, delay: i * 0.08 }}
               className="group rounded-2xl border border-[#E5E9EC] overflow-hidden bg-white hover:border-[#2E9FE0]/40 transition-colors duration-300 hover:shadow-lg flex flex-col"
             >
-              <div className="w-full aspect-[16/9] overflow-hidden bg-gray-100 relative">
-                <img 
-                  src={service.img} 
-                  alt={service.title} 
+              <Link href={service.link} className="w-full aspect-[16/9] overflow-hidden bg-gray-100 relative block">
+                <img
+                  src={service.img}
+                  alt={service.title}
                   className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
                 />
+                <div className="absolute inset-0 bg-[#1A2733]/0 group-hover:bg-[#1A2733]/12 transition-colors duration-300" />
                 <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-md">
                   <service.icon className="w-5 h-5" style={{ color: service.color }} />
                 </div>
-              </div>
+              </Link>
               <div className="p-6 flex-1 flex flex-col">
                 <h3 className="text-[20px] font-bold text-[#1A2733] mb-2">{service.title}</h3>
                 <p className="text-[#5C6B77] text-[15px] mb-4 flex-1">{service.desc}</p>
@@ -110,20 +113,28 @@ export function Services() {
           ))}
         </div>
 
-        {/* Tier 2 Services */}
-        <motion.div 
+        {/* Tier 2 Services — 4-column cut-corner grid */}
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.5 }}
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-4"
         >
           {secondaryServices.map((service, i) => (
-            <div key={i} className="flex items-center gap-3 p-4 rounded-xl border border-[#E5E9EC] hover:bg-[#DDF0FA] hover:border-[#DDF0FA] transition-colors group cursor-default">
-              <div className="text-[#2E9FE0] group-hover:text-[#FF7A3D] transition-colors">
-                <service.icon className="w-5 h-5" />
-              </div>
-              <span className="text-[#1A2733] font-medium text-[14px]">{service.name}</span>
+            <div
+              key={i}
+              className="flex flex-col items-center justify-center gap-3 p-5 cursor-default group transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
+              style={{
+                clipPath: CUT_CORNER,
+                background: service.bg,
+              }}
+            >
+              <service.icon
+                className="w-7 h-7 transition-colors duration-200"
+                style={{ color: service.accent }}
+              />
+              <span className="text-[#1A2733] font-semibold text-[13px] text-center leading-tight">{service.name}</span>
             </div>
           ))}
         </motion.div>

@@ -38,7 +38,7 @@ const faqs = [
 
 export function FAQ() {
   return (
-    <section className="bg-[#FAFBFC] py-20 md:py-28">
+    <section style={{ background: "#FEE8D6" }} className="py-20 md:py-28">
       <div className="max-w-[760px] mx-auto px-4 sm:px-6">
         <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-semibold text-[#1A2733] mb-4">
