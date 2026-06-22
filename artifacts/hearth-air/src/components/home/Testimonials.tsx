@@ -116,7 +116,7 @@ function ReviewModal({ onClose }: { onClose: () => void }) {
             </div>
             <h3 className="text-[22px] font-bold text-[#1A2733] mb-2">Thank you, {name}!</h3>
             <p className="text-[15px] text-[#5C6B77]">Your review has been submitted and will be reviewed shortly.</p>
-            <button className="mt-6 bg-[#FF7A3D] text-white px-8 py-2.5 rounded-lg font-medium text-[15px] hover:bg-opacity-90 transition-colors" onClick={onClose}>
+            <button className="mt-6 bg-[#FF7A3D] text-white px-8 py-2.5 rounded-lg font-bold text-[15px] hover:bg-opacity-90 transition-colors" onClick={onClose}>
               Close
             </button>
           </div>
@@ -181,13 +181,13 @@ function ReviewModal({ onClose }: { onClose: () => void }) {
               </button>
               {step < totalSteps ? (
                 <button
-                  className="bg-[#2E9FE0] text-white px-7 py-2.5 rounded-lg font-medium text-[15px] hover:bg-opacity-90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="bg-[#2E9FE0] text-white px-7 py-2.5 rounded-lg font-bold text-[15px] hover:bg-opacity-90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   onClick={() => setStep(s => s + 1)} disabled={!canNext()}>
                   Next
                 </button>
               ) : (
                 <button
-                  className="bg-[#FF7A3D] text-white px-7 py-2.5 rounded-lg font-medium text-[15px] hover:bg-opacity-90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="bg-[#FF7A3D] text-white px-7 py-2.5 rounded-lg font-bold text-[15px] hover:bg-opacity-90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   onClick={() => setSubmitted(true)} disabled={!canNext()}>
                   Submit Review
                 </button>
@@ -202,34 +202,40 @@ function ReviewModal({ onClose }: { onClose: () => void }) {
 
 export function Testimonials() {
   const [showModal, setShowModal] = useState(false);
-  const trackRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
 
   // Duplicate for seamless loop
   const ticker = [...allReviews, ...allReviews, ...allReviews];
+  const cardWidth = 340;
+  const gap = 20;
+  const totalWidth = allReviews.length * (cardWidth + gap);
 
   return (
     <section id="testimonials" className="bg-[#DDF0FA] py-20 md:py-28 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-end justify-between mb-12 flex-wrap gap-4">
           <div>
-            <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-semibold text-[#1A2733] mb-4">
+            <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#1A2733] mb-4">
               Don't just take our word for it.
             </h2>
-            <p className="text-[17px] text-[#5C6B77] max-w-2xl">
+            <p className="text-[17px] text-[#42505C] font-medium max-w-2xl">
               500+ homeowners and businesses across Ashford trust us with their comfort.
             </p>
           </div>
           <button
             onClick={() => setShowModal(true)}
-            className="flex-shrink-0 border-2 border-[#2E9FE0] text-[#2E9FE0] font-medium px-5 py-2.5 rounded-lg hover:bg-[#2E9FE0] hover:text-white transition-all duration-200 text-[15px]"
+            className="flex-shrink-0 border-2 border-[#2E9FE0] text-[#2E9FE0] font-semibold px-5 py-2.5 rounded-lg hover:bg-[#2E9FE0] hover:text-white transition-all duration-200 text-[15px]"
           >
             Add a Review
           </button>
         </div>
       </div>
 
-      {/* Infinite ticker — full width, no padding */}
-      <div className="relative w-full overflow-hidden">
+      {/* Infinite ticker — full width */}
+      <div
+        className="relative w-full overflow-hidden"
+        onMouseLeave={() => setPaused(false)}
+      >
         {/* Fade masks */}
         <div className="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none"
           style={{ background: "linear-gradient(to right, #DDF0FA, transparent)" }} />
@@ -237,13 +243,15 @@ export function Testimonials() {
           style={{ background: "linear-gradient(to left, #DDF0FA, transparent)" }} />
 
         <div
-          ref={trackRef}
-          className="ticker-track flex gap-5 w-max"
+          className="ticker-track flex w-max"
+          style={{ gap: `${gap}px`, animationPlayState: paused ? "paused" : "running" }}
         >
           {ticker.map((rev, i) => (
             <div
               key={i}
-              className="w-[300px] sm:w-[340px] flex-shrink-0 bg-white p-6 rounded-2xl shadow-sm border border-[#E5E9EC] flex flex-col"
+              onClick={() => setPaused(p => !p)}
+              className="flex-shrink-0 bg-white p-6 rounded-2xl shadow-sm border border-[#E5E9EC] flex flex-col cursor-pointer select-none transition-shadow hover:shadow-md"
+              style={{ width: `${cardWidth}px` }}
             >
               <div className="flex text-[#F59E0B] mb-3">
                 {Array.from({ length: rev.rating }, (_, j) => (
@@ -265,19 +273,25 @@ export function Testimonials() {
             </div>
           ))}
         </div>
+
+        {/* Click-to-pause hint */}
+        {paused && (
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20">
+            <div className="bg-[#1A2733]/70 text-white text-[13px] font-semibold px-4 py-2 rounded-full backdrop-blur-sm">
+              Click anywhere to resume
+            </div>
+          </div>
+        )}
       </div>
 
       <style dangerouslySetInnerHTML={{__html: `
         @keyframes ticker {
           0%   { transform: translateX(0); }
-          100% { transform: translateX(calc(-340px * ${allReviews.length} - 20px * ${allReviews.length})); }
+          100% { transform: translateX(-${totalWidth}px); }
         }
         .ticker-track {
           animation: ticker ${allReviews.length * 5}s linear infinite;
           will-change: transform;
-        }
-        .ticker-track:hover {
-          animation-play-state: paused;
         }
       `}} />
 

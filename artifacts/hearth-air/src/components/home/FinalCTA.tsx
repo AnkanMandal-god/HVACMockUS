@@ -33,13 +33,13 @@ export function FinalCTASection({
           <div className="flex flex-col sm:flex-row items-center justify-center gap-5 mb-7">
             <Link
               href="/contact"
-              className="w-full sm:w-auto bg-[#FF7A3D] text-white px-12 py-4 rounded-lg font-bold text-[17px] hover:bg-opacity-90 transition-all shadow-lg hover:shadow-[0_0_24px_rgba(255,122,61,0.4)]"
+              className="w-full sm:w-auto bg-[#FF7A3D] text-white px-12 py-4 rounded-lg font-bold text-[17px] hover:bg-[#e86a2d] transition-all shadow-lg"
             >
               Schedule Service
             </Link>
             <a
               href="tel:6145550142"
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold text-[16px] text-white transition-all duration-200 border-2 border-[#FF7A3D]/60 hover:border-[#FF7A3D] hover:bg-[#FF7A3D]/15 hover:shadow-[0_0_16px_rgba(255,122,61,0.3)]"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold text-[16px] text-white transition-all duration-200 border-2 border-white/30 hover:bg-[#FF7A3D] hover:border-[#FF7A3D]"
             >
               <Phone className="w-4 h-4" />
               <span>(614) 555-0142</span>
